@@ -1,0 +1,128 @@
+# Roadmap: Serenity — 3D Nyomtatott Kisállat Emlékek Webshop
+
+## Overview
+
+This roadmap delivers a professional bilingual (HU+EN) WordPress-based webshop for custom 3D printed pet memorials, replacing Instagram DM-based ordering with a structured quote request system. The journey progresses from foundational infrastructure through product catalog and quote system, ending with trust-building content and research deliverables that enable future enhancements.
+
+## Phases
+
+**Phase Numbering:**
+- Integer phases (1, 2, 3): Planned milestone work
+- Decimal phases (2.1, 2.2): Urgent insertions (marked with INSERTED)
+
+Decimal phases appear between their surrounding integers in numeric order.
+
+- [ ] **Phase 1: WordPress Foundation Setup** - Technical infrastructure and security
+- [ ] **Phase 2: Bilingual Product Catalog** - Product display with pricing and options
+- [ ] **Phase 3: Quote Request System** - Core conversion feature with image upload
+- [ ] **Phase 4: Trust & Support Content** - Information architecture for conversion
+- [ ] **Phase 5: Line Art Research** - Research deliverable for future automation
+- [ ] **Phase 6: Launch Optimization** - Performance, SEO, and final polish
+
+## Phase Details
+
+### Phase 1: WordPress Foundation Setup
+**Goal**: Professional hosting environment with WordPress, WooCommerce, and bilingual infrastructure ready for content
+**Depends on**: Nothing (first phase)
+**Requirements**: FNDN-01, FNDN-02, FNDN-04, LANG-03
+**Success Criteria** (what must be TRUE):
+  1. Website loads on domain with SSL certificate and basic security active
+  2. Mobile viewport renders correctly on iOS and Android devices
+  3. Language switcher toggles between Hungarian and English URLs
+  4. Admin can log into WordPress and WooCommerce dashboards
+  5. Polylang language system is configured before any content creation
+**Plans**: TBD
+
+Plans:
+- [ ] 01-01: TBD during planning
+- [ ] 01-02: TBD during planning
+- [ ] 01-03: TBD during planning
+
+### Phase 2: Bilingual Product Catalog
+**Goal**: Users can browse all 6 product types with photos, descriptions, pricing, and options in both languages
+**Depends on**: Phase 1
+**Requirements**: PROD-01, PROD-02, PROD-03, PROD-04, PROD-05, LANG-01, LANG-02
+**Success Criteria** (what must be TRUE):
+  1. User can view all 6 products (szobor, urna, tábla, Funko Pop, kulcstartó, lámpa) with photos and descriptions in Hungarian
+  2. User can view the same 6 products with translated content in English
+  3. User can see product options and surcharges clearly displayed (egyedi festés felár, lámpa opciók, kulcstartó módosítás)
+  4. User browsing on mobile sees optimized product gallery (not tiny desktop thumbnails)
+  5. Admin can toggle product availability on/off and unavailable products display "Currently unavailable" to users
+**Plans**: TBD
+
+Plans:
+- [ ] 02-01: TBD during planning
+- [ ] 02-02: TBD during planning
+- [ ] 02-03: TBD during planning
+
+### Phase 3: Quote Request System
+**Goal**: Users can submit quote requests with pet photos, and admin receives structured notifications
+**Depends on**: Phase 2
+**Requirements**: QUOT-01, QUOT-02, QUOT-03, QUOT-04, QUOT-05, QUOT-06, FNDN-03
+**Success Criteria** (what must be TRUE):
+  1. User can submit quote request form with product selection, options, urgency choice, and multiple pet photo uploads
+  2. User receives automatic confirmation email immediately after submission with quote ID
+  3. Admin receives notification email with all form data, uploaded images, and quote details
+  4. Uploaded images are validated (file type, size), compressed, and securely stored
+  5. User can see production timeline information (2-10 hét) on product pages and quote form
+**Plans**: TBD
+
+Plans:
+- [ ] 03-01: TBD during planning
+- [ ] 03-02: TBD during planning
+- [ ] 03-03: TBD during planning
+
+### Phase 4: Trust & Support Content
+**Goal**: Users can access trust-building information and support channels to make informed purchasing decisions
+**Depends on**: Phase 3
+**Requirements**: TRST-01, TRST-02, TRST-03, TRST-04, TRST-05
+**Success Criteria** (what must be TRUE):
+  1. User can browse FAQ section with common questions and answers in both languages
+  2. User can view payment information page explaining bank transfer and Revolut options
+  3. User can read GDPR-compliant privacy policy and data handling notice
+  4. User can click Instagram profile link and email contact link from website
+**Plans**: TBD
+
+Plans:
+- [ ] 04-01: TBD during planning
+- [ ] 04-02: TBD during planning
+
+### Phase 5: Line Art Research
+**Goal**: Research report delivered on external tools/services for pet photo to line art conversion, with pricing recommendation
+**Depends on**: Nothing (independent research task)
+**Requirements**: LART-01, LART-02
+**Success Criteria** (what must be TRUE):
+  1. Research report exists documenting evaluated tools/services for pet photo to vectorized 2D line art conversion
+  2. Report includes pricing recommendation for offering photo-to-line-art as paid service
+  3. Report identifies recommended approach (external tool workflow vs API automation) with cost/benefit analysis
+**Plans**: TBD
+
+Plans:
+- [ ] 05-01: TBD during planning
+
+### Phase 6: Launch Optimization
+**Goal**: Website meets performance and SEO standards for professional launch
+**Depends on**: Phase 4
+**Requirements**: FNDN-01, FNDN-05
+**Success Criteria** (what must be TRUE):
+  1. Website achieves PageSpeed Insights mobile score of 90+ on product and quote pages
+  2. Website has sitemap.xml, meta tags, and structured data for products
+  3. Both language versions are indexed by Google with correct hreflang tags
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD during planning
+
+## Progress
+
+**Execution Order:**
+Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. WordPress Foundation Setup | 0/TBD | Not started | - |
+| 2. Bilingual Product Catalog | 0/TBD | Not started | - |
+| 3. Quote Request System | 0/TBD | Not started | - |
+| 4. Trust & Support Content | 0/TBD | Not started | - |
+| 5. Line Art Research | 0/TBD | Not started | - |
+| 6. Launch Optimization | 0/TBD | Not started | - |
