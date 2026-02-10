@@ -4,43 +4,43 @@
 
 See: .planning/PROJECT.md (updated 2026-02-09)
 
-**Core value:** A vásárló egyszerűen és gyorsan tudjon személyre szabott kisállat emléket rendelni — képfeltöltéstől az árajánlatig — anélkül, hogy DM-ben kelljen egyeztetni.
-**Current focus:** Phase 2 IN PROGRESS — Bilingual Product Catalog
+**Core value:** A vasarlo egyszeruen es gyorsan tudjon szemelyre szabott kisallat emleket rendelni — kepfeloltestol az arajanllatig — anelkul, hogy DM-ben kelljen egyeztetni.
+**Current focus:** Phase 2 COMPLETE — Bilingual Product Catalog
 
 ## Current Position
 
-Phase: 2 of 6 (Bilingual Product Catalog) — IN PROGRESS
-Plan: 2 of 3 complete in current phase
-Status: 6 Hungarian products created with add-ons, English translation next
-Last activity: 2026-02-10 — Phase 2 Plan 02 execution complete
+Phase: 2 of 6 (Bilingual Product Catalog) — COMPLETE
+Plan: 3 of 3 complete in current phase
+Status: All 6 products bilingual (HU+EN), shop pages working, EN shop fix deployed
+Last activity: 2026-02-10 — Phase 2 Plan 03 execution complete
 
-Progress: [███░░░░░░░] 28%
+Progress: [████░░░░░░] 33%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 5
-- Average duration: ~15 min
-- Total execution time: ~1.25 hours
+- Total plans completed: 6
+- Average duration: ~18 min
+- Total execution time: ~1.75 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 3/3 | ~47m | ~16m |
-| 2 | 2/3 | ~30m | ~15m |
+| 2 | 3/3 | ~60m | ~20m |
 
 **Recent Executions:**
 
 | Plan | Duration | Tasks | Notes |
 |------|----------|-------|-------|
-| 01-03 | ~12m | 2 | Homepage (HU+EN), Phase 1 checkpoint approved |
 | 02-01 | 11m | 2 | WooCommerce quote model, Product Add-ons, Polylang Pro |
 | 02-02 | ~20m | 2 | 6 HU products, add-ons config, functions.php fix |
+| 02-03 | ~30m | 3 | EN translations, Polylang+WC shop fix, verification |
 
 **Recent Trend:**
-- Last 5 plans: 01-02, 01-03, 02-01, 02-02 (all complete)
-- Trend: Consistent velocity
+- Last 5 plans: 01-03, 02-01, 02-02, 02-03 (all complete)
+- Trend: Phase 2 slower due to Polylang+WooCommerce integration debugging
 
 *Updated after each plan completion*
 
@@ -51,22 +51,24 @@ Progress: [███░░░░░░░] 28%
 Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
-- Fokozatos fejlesztés (alap → bővített): Gyorsabban piacra kerül az alap webshop
-- WordPress sablon alap fázisban: Költséghatékony indulás, később egyedire cserélhető
-- Árajánlat-alapú modell (nem kosár): A termékek személyre szabottak, nem polcról mennek
+- Fokozatos fejlesztes (alap > bovitett): Gyorsabban piacra kerul az alap webshop
+- WordPress sablon alap fazisban: Koltseghatekony indulas, kesobb egyedire cserelheto
+- Arajanlat-alapu modell (nem kosar): A termekek szemelyre szabottak, nem polcrol mennek
 - Agntix-inspired design system: #F4F0EA beige, #141414 charcoal, Inter font
 - Language switcher as text "HU / EN" not flags
 - Elementor template infrastructure automated, visual editing manual
-- Official WooCommerce Product Add-Ons plugin ($79/year) for surcharges — replaces free WCPA
-- Polylang Pro 3.7.7 includes WooCommerce integration built-in (no separate addon)
+- Official WooCommerce Product Add-Ons plugin ($79/year) for surcharges
+- Polylang Pro 3.7.7 does NOT include WooCommerce integration (manual filters added)
 - LiteSpeed Cache configured to vary by pll_language cookie for bilingual caching
 - Add to Cart hidden via CSS (not action removal) to preserve Product Add-Ons form rendering
 - WP-CLI path: /var/www/180b5e24-212c-47e2-b464-84cfc5107a3e/mm.wedopixels.hu/ (not public_html)
+- EN shop page (ID 42) manually created and linked to HU shop page (ID 8) via Polylang
+- Custom pre_get_posts fix required for Polylang+WooCommerce translated shop pages
 
 ### Pending Todos
 
 - Complete Elementor header/footer templates in UI (see wp-theme-build/TEMPLATE-SETUP.md)
-- Translate Polylang strings in WP admin > Languages > String translations: "Currently unavailable" → "Jelenleg nem erheto"
+- Translate Polylang strings in WP admin > Languages > String translations: "Currently unavailable" > "Jelenleg nem erheto"
 - Create editor user account when needed via Users > Add New with "Shop Content Editor" role
 - Replace hero gradient with actual pet memorial photo when content ready
 - Verify/adjust product prices (only szobor 63,000 Ft confirmed — others are estimates)
@@ -78,6 +80,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-10 (Phase 2 Plan 02 execution complete)
-Stopped at: Completed 02-02-PLAN.md (6 Hungarian products with add-ons)
+Last session: 2026-02-10 (Phase 2 complete)
+Stopped at: Phase 2 fully verified — ready for Phase 3 planning
 Resume file: None

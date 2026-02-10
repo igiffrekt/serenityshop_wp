@@ -13,7 +13,7 @@ This roadmap delivers a professional bilingual (HU+EN) WordPress-based webshop f
 Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: WordPress Foundation Setup** - Technical infrastructure and security
-- [ ] **Phase 2: Bilingual Product Catalog** - Product display with pricing and options
+- [x] **Phase 2: Bilingual Product Catalog** - Product display with pricing and options
 - [ ] **Phase 3: Quote Request System** - Core conversion feature with image upload
 - [ ] **Phase 4: Trust & Support Content** - Information architecture for conversion
 - [ ] **Phase 5: Line Art Research** - Research deliverable for future automation
@@ -51,9 +51,9 @@ Plans:
 **Plans**: 3 plans
 
 Plans:
-- [ ] 02-01-PLAN.md — Install Polylang for WooCommerce addon, configure WooCommerce quote-based model, install Product Add-ons plugin
-- [ ] 02-02-PLAN.md — Create all 6 Hungarian products with prices, descriptions, and product add-ons (options/surcharges)
-- [ ] 02-03-PLAN.md — Translate products to English, build Elementor Single Product template, mobile gallery CSS, Phase 2 verification
+- [x] 02-01-PLAN.md — Install Polylang for WooCommerce addon, configure WooCommerce quote-based model, install Product Add-ons plugin
+- [x] 02-02-PLAN.md — Create all 6 Hungarian products with prices, descriptions, and product add-ons (options/surcharges)
+- [x] 02-03-PLAN.md — Translate products to English, build Elementor Single Product template, mobile gallery CSS, Phase 2 verification
 
 ### Phase 3: Quote Request System
 **Goal**: Users can submit quote requests with pet photos, and admin receives structured notifications
@@ -121,7 +121,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. WordPress Foundation Setup | 3/3 | ✓ Complete | 2026-02-10 |
-| 2. Bilingual Product Catalog | 0/TBD | Not started | - |
+| 2. Bilingual Product Catalog | 3/3 | ✓ Complete | 2026-02-10 |
 | 3. Quote Request System | 0/TBD | Not started | - |
 | 4. Trust & Support Content | 0/TBD | Not started | - |
 | 5. Line Art Research | 0/TBD | Not started | - |
