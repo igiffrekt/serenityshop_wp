@@ -10,27 +10,27 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 1 of 6 (WordPress Foundation Setup)
-Plan: 0 of TBD in current phase
-Status: Ready to plan
-Last activity: 2026-02-09 — Roadmap created with 6 phases covering 26 v1 requirements
+Plan: 1 of 3 complete in current phase
+Status: Executing Wave 1 complete, Wave 2 pending
+Last activity: 2026-02-10 — Plan 01-01 executed (plugins, Polylang, security, LiteSpeed, roles)
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [██░░░░░░░░] 6%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 0
-- Average duration: N/A
-- Total execution time: 0.0 hours
+- Total plans completed: 1
+- Average duration: ~20 min
+- Total execution time: ~0.3 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| - | - | - | - |
+| 1 | 1/3 | ~20m | ~20m |
 
 **Recent Trend:**
-- Last 5 plans: None yet
+- Last 5 plans: 01-01 (complete)
 - Trend: Baseline
 
 *Updated after each plan completion*
@@ -48,14 +48,17 @@ Recent decisions affecting current work:
 
 ### Pending Todos
 
-None yet.
+- Upload Elementor Pro (premium) to mm.wedopixels.hu — required for Plan 01-02 Theme Builder templates
+- Upload Polylang for WooCommerce (premium addon) — required for Phase 2 bilingual products
+- Create editor user account when needed via Users > Add New with "Shop Content Editor" role
 
 ### Blockers/Concerns
 
-None yet.
+- Elementor Pro not yet installed (premium plugin, needs manual upload or license)
+- Polylang for WooCommerce addon not yet installed (premium, needs purchase)
 
 ## Session Continuity
 
-Last session: 2026-02-09 (roadmap creation)
-Stopped at: Roadmap and STATE.md files created, ready for Phase 1 planning
+Last session: 2026-02-10 (Phase 1 execution)
+Stopped at: Plan 01-01 complete, ready for Plan 01-02 (Wave 2)
 Resume file: None
