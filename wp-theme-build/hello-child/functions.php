@@ -552,3 +552,16 @@ function serenity_flamingo_column_content($column, $post_id) {
             break;
     }
 }
+
+/**
+ * Rank Math SEO — Set product brand for structured data
+ * All products are from the Serenity Memorials brand
+ */
+add_filter( 'rank_math/snippet/rich_snippet_product_entity', 'serenity_set_product_brand' );
+function serenity_set_product_brand( $entity ) {
+    $entity['brand'] = array(
+        '@type' => 'Brand',
+        'name'  => 'Serenity Memorials',
+    );
+    return $entity;
+}
