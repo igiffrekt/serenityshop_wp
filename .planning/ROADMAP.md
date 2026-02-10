@@ -81,11 +81,11 @@ Plans:
   2. User can view payment information page explaining bank transfer and Revolut options
   3. User can read GDPR-compliant privacy policy and data handling notice
   4. User can click Instagram profile link and email contact link from website
-**Plans**: TBD
+**Plans**: 2 plans
 
 Plans:
-- [ ] 04-01: TBD during planning
-- [ ] 04-02: TBD during planning
+- [ ] 04-01-PLAN.md — Bilingual FAQ pages (15 accordion items, 4 categories) + Payment Information pages (bank transfer IBAN, Revolut details)
+- [ ] 04-02-PLAN.md — GDPR privacy policy (Hungarian enhancements, NAIH link) + Instagram and email contact links in navigation
 
 ### Phase 5: Line Art Research
 **Goal**: Research report delivered on external tools/services for pet photo to line art conversion, with pricing recommendation
@@ -125,6 +125,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 | 1. WordPress Foundation Setup | 3/3 | ✓ Complete | 2026-02-10 |
 | 2. Bilingual Product Catalog | 3/3 | ✓ Complete | 2026-02-10 |
 | 3. Quote Request System | 3/3 | ✓ Complete | 2026-02-10 |
-| 4. Trust & Support Content | 0/TBD | Not started | - |
+| 4. Trust & Support Content | 0/2 | Planned | - |
 | 5. Line Art Research | 1/1 | ✓ Complete | 2026-02-10 |
 | 6. Launch Optimization | 0/TBD | Not started | - |
