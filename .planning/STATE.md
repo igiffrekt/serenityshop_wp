@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** A vasarlo egyszeruen es gyorsan tudjon szemelyre szabott kisallat emleket rendelni — kepfeloltestol az arajanllatig — anelkul, hogy DM-ben kelljen egyeztetni.
-**Current focus:** Phase 4 Plan 02 COMPLETE — Privacy Policy & Contact Links
+**Current focus:** Phase 4 COMPLETE — Trust & Support Content (FAQ, Payment Info, Privacy Policy, Contact Links)
 
 ## Current Position
 
-Phase: 4 of 6 (Trust Support Content)
-Plan: 2 of 2 complete in current phase — Phase 4 COMPLETE
-Status: GDPR-compliant bilingual privacy policy created with comprehensive Hungarian legal requirements (data controller, legal basis, retention periods, NAIH authority, data subject rights). Instagram and email contact links added to navigation menus. Trust content Polylang strings registered.
-Last activity: 2026-02-10 — Phase 4 Plan 02 execution complete
+Phase: 4 of 6 (Trust Support Content) — COMPLETE
+Plan: 2 of 2 complete in current phase (executed out of order: P02 first, then P01)
+Status: All Phase 4 trust-building content deployed. FAQ pages (15 Q&A items), Payment Info pages (bank transfer + Revolut), GDPR privacy policy, and contact links (Instagram + email) all live and bilingual. Accordion widget re-enabled for FAQ structure.
+Last activity: 2026-02-10 — Phase 4 Plan 01 execution complete (FAQ & Payment Info)
 
 Progress: [████████░░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11
+- Total plans completed: 12
 - Average duration: ~11 min
-- Total execution time: ~2.6 hours
+- Total execution time: ~2.8 hours
 
 **By Phase:**
 
@@ -30,7 +30,7 @@ Progress: [████████░░] 92%
 | 1 | 3/3 | ~47m | ~16m |
 | 2 | 3/3 | ~60m | ~20m |
 | 3 | 3/3 | ~38m | ~13m |
-| 4 | 2/2 | ~7m | ~7m |
+| 4 | 2/2 | ~17m | ~9m |
 | 5 | 1/1 | ~2m | ~2m |
 
 **Recent Executions:**
@@ -43,13 +43,15 @@ Progress: [████████░░] 92%
 | 03-03 | ~15m | 2 | Custom Flamingo columns, empty list fix, end-to-end verification |
 | 05-01 | 2m | 2 | Line art research report, pricing/phased approach |
 | 04-02 | 7m | 2 | GDPR privacy policy (HU+EN), Instagram/email contact links |
+| 04-01 | 10m | 2 | FAQ pages (15 items), Payment Info, accordion widget re-enabled |
 
 **Recent Trend:**
-- Last 6 plans: 03-01, 03-02, 03-03, 05-01, 04-02 (all complete)
-- Trend: Phase 4 and 5 highly efficient (research + legal content, no complex integrations)
+- Last 7 plans: 03-01, 03-02, 03-03, 05-01, 04-02, 04-01 (all complete)
+- Trend: Phase 4 completed (10m + 7m = 17m total). Content-heavy phases faster than integration work
+- Note: Phase 4 plans executed out of order (P02 before P01) — both now complete
 
 *Updated after each plan completion*
-| Phase 04-trust-support-content P02 | 7 min | 2 tasks | 2 files |
+| Phase 04-trust-support-content P01 | 10 min | 2 tasks | 4 pages |
 
 ## Accumulated Context
 
@@ -82,6 +84,9 @@ Recent decisions affecting current work:
 - [Phase 04-trust-support-content]: Instagram (serenity.memorials) and email (info@serenityhu.com) are placeholders — update with real business contact info before launch
 - [Phase 04-trust-support-content]: Privacy policy data controller info (business name, address) are placeholders — update with real business info before launch
 - [Phase 04-trust-support-content]: WordPress privacy policy setting (wp_page_for_privacy_policy) points to HU page (ID 53)
+- [Phase 04-01]: HTML details/summary accordion for FAQ (semantic, accessible, works without JavaScript, Elementor-compatible)
+- [Phase 04-01]: Payment placeholders (bank name, IBAN, Revolut username) clearly marked with [placeholder] for business owner replacement
+- [Phase 04-01]: 15 FAQ items in 4 categories cover common customer questions (ordering, payment, delivery, products)
 
 ### Pending Todos
 
@@ -93,6 +98,7 @@ Recent decisions affecting current work:
 - Upload product images (currently no featured images on products)
 - Update placeholder contact info: Instagram handle, email address in navigation menus and privacy policy
 - Update placeholder privacy policy info: business name, address, hosting provider name
+- Update placeholder payment info: bank name, account holder, IBAN, Revolut username/link in Payment Information pages (IDs 69 HU, 70 EN)
 
 ### Blockers/Concerns
 
@@ -100,6 +106,8 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-10 (Phase 4 COMPLETE)
-Stopped at: Completed 04-02-PLAN.md — Privacy Policy & Contact Links
+Last session: 2026-02-10 (Phase 4 COMPLETE — both plans executed)
+Stopped at: Completed 04-01-PLAN.md — FAQ & Payment Info (executed after 04-02)
 Resume file: None
+
+**Note:** Phase 4 plans executed out of order (04-02 first, then 04-01). Both complete.
