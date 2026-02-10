@@ -12,7 +12,7 @@ This roadmap delivers a professional bilingual (HU+EN) WordPress-based webshop f
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: WordPress Foundation Setup** - Technical infrastructure and security
+- [x] **Phase 1: WordPress Foundation Setup** - Technical infrastructure and security
 - [ ] **Phase 2: Bilingual Product Catalog** - Product display with pricing and options
 - [ ] **Phase 3: Quote Request System** - Core conversion feature with image upload
 - [ ] **Phase 4: Trust & Support Content** - Information architecture for conversion
@@ -34,9 +34,9 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md — WordPress infrastructure: plugin installation, Polylang bilingual config, WP hardening, LiteSpeed Cache, admin roles
-- [ ] 01-02-PLAN.md — Child theme with Agntix-inspired design system + Elementor header/footer templates with language switcher
-- [ ] 01-03-PLAN.md — Homepage template (hero + placeholder sections) + Phase 1 verification checkpoint
+- [x] 01-01-PLAN.md — WordPress infrastructure: plugin installation, Polylang bilingual config, WP hardening, LiteSpeed Cache, admin roles
+- [x] 01-02-PLAN.md — Child theme with Agntix-inspired design system + Elementor header/footer templates with language switcher
+- [x] 01-03-PLAN.md — Homepage template (hero + placeholder sections) + Phase 1 verification checkpoint
 
 ### Phase 2: Bilingual Product Catalog
 **Goal**: Users can browse all 6 product types with photos, descriptions, pricing, and options in both languages
@@ -120,7 +120,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. WordPress Foundation Setup | 0/3 | Planned | - |
+| 1. WordPress Foundation Setup | 3/3 | ✓ Complete | 2026-02-10 |
 | 2. Bilingual Product Catalog | 0/TBD | Not started | - |
 | 3. Quote Request System | 0/TBD | Not started | - |
 | 4. Trust & Support Content | 0/TBD | Not started | - |
