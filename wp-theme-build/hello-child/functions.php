@@ -466,15 +466,27 @@ function serenity_production_timeline_display() {
  */
 add_filter('manage_flamingo_inbound_posts_columns', 'serenity_flamingo_columns');
 function serenity_flamingo_columns($columns) {
+    // Preserve all existing columns and insert custom columns before 'date'
+    // This ensures Flamingo's internal columns remain intact
     $new_columns = array();
-    $new_columns['cb'] = $columns['cb'];
-    $new_columns['title'] = $columns['title'];
-    $new_columns['quote_id'] = __('Quote ID', 'serenity-child');
-    $new_columns['product'] = __('Product', 'serenity-child');
-    $new_columns['urgency'] = __('Urgency', 'serenity-child');
-    if (isset($columns['date'])) {
-        $new_columns['date'] = $columns['date'];
+
+    foreach ($columns as $key => $label) {
+        if ($key === 'date') {
+            // Insert custom columns before date
+            $new_columns['quote_id'] = __('Quote ID', 'serenity-child');
+            $new_columns['product'] = __('Product', 'serenity-child');
+            $new_columns['urgency'] = __('Urgency', 'serenity-child');
+        }
+        $new_columns[$key] = $label;
     }
+
+    // If no date column exists, append custom columns at the end
+    if (!isset($columns['date'])) {
+        $new_columns['quote_id'] = __('Quote ID', 'serenity-child');
+        $new_columns['product'] = __('Product', 'serenity-child');
+        $new_columns['urgency'] = __('Urgency', 'serenity-child');
+    }
+
     return $new_columns;
 }
 
