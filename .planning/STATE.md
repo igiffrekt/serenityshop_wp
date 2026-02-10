@@ -10,36 +10,36 @@ See: .planning/PROJECT.md (updated 2026-02-09)
 ## Current Position
 
 Phase: 2 of 6 (Bilingual Product Catalog) — IN PROGRESS
-Plan: 1 of 4 complete in current phase
-Status: Phase 2 started, plugin foundation complete
-Last activity: 2026-02-10 — Phase 2 Plan 01 execution complete
+Plan: 2 of 3 complete in current phase
+Status: 6 Hungarian products created with add-ons, English translation next
+Last activity: 2026-02-10 — Phase 2 Plan 02 execution complete
 
-Progress: [███░░░░░░░] 22%
+Progress: [███░░░░░░░] 28%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4
-- Average duration: ~14 min
-- Total execution time: ~1 hour
+- Total plans completed: 5
+- Average duration: ~15 min
+- Total execution time: ~1.25 hours
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1 | 3/3 | ~47m | ~16m |
-| 2 | 1/4 | 11m | 11m |
+| 2 | 2/3 | ~30m | ~15m |
 
 **Recent Executions:**
 
 | Plan | Duration | Tasks | Notes |
 |------|----------|-------|-------|
-| 01-02 | ~15m | 2 | Child theme, design system, templates |
 | 01-03 | ~12m | 2 | Homepage (HU+EN), Phase 1 checkpoint approved |
 | 02-01 | 11m | 2 | WooCommerce quote model, Product Add-ons, Polylang Pro |
+| 02-02 | ~20m | 2 | 6 HU products, add-ons config, functions.php fix |
 
 **Recent Trend:**
-- Last 5 plans: 01-01, 01-02, 01-03, 02-01 (all complete)
+- Last 5 plans: 01-02, 01-03, 02-01, 02-02 (all complete)
 - Trend: Consistent velocity
 
 *Updated after each plan completion*
@@ -57,9 +57,11 @@ Recent decisions affecting current work:
 - Agntix-inspired design system: #F4F0EA beige, #141414 charcoal, Inter font
 - Language switcher as text "HU / EN" not flags
 - Elementor template infrastructure automated, visual editing manual
-- Product Addons for Woocommerce plugin (woo-custom-product-addons) selected for product options
+- Official WooCommerce Product Add-Ons plugin ($79/year) for surcharges — replaces free WCPA
 - Polylang Pro 3.7.7 includes WooCommerce integration built-in (no separate addon)
 - LiteSpeed Cache configured to vary by pll_language cookie for bilingual caching
+- Add to Cart hidden via CSS (not action removal) to preserve Product Add-Ons form rendering
+- WP-CLI path: /var/www/180b5e24-212c-47e2-b464-84cfc5107a3e/mm.wedopixels.hu/ (not public_html)
 
 ### Pending Todos
 
@@ -67,13 +69,15 @@ Recent decisions affecting current work:
 - Translate Polylang strings in WP admin > Languages > String translations: "Currently unavailable" → "Jelenleg nem erheto"
 - Create editor user account when needed via Users > Add New with "Shop Content Editor" role
 - Replace hero gradient with actual pet memorial photo when content ready
+- Verify/adjust product prices (only szobor 63,000 Ft confirmed — others are estimates)
+- Upload product images (currently no featured images on products)
 
 ### Blockers/Concerns
 
-None
+- WooCommerce coming-soon mode active — product pages only visible to logged-in users
 
 ## Session Continuity
 
-Last session: 2026-02-10 (Phase 2 Plan 01 execution complete)
-Stopped at: Completed 02-01-PLAN.md (plugin foundation)
+Last session: 2026-02-10 (Phase 2 Plan 02 execution complete)
+Stopped at: Completed 02-02-PLAN.md (6 Hungarian products with add-ons)
 Resume file: None
