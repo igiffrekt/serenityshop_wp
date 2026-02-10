@@ -275,3 +275,112 @@ function serenity_register_polylang_strings() {
         pll_register_string('quote-cta-text-hu', 'Ajanlatkeres', 'Serenity Theme');
     }
 }
+
+/**
+ * Quote Request System — Phase 3
+ * CF7 special mail tags for quote emails
+ */
+add_filter('wpcf7_special_mail_tags', 'serenity_add_quote_id_mail_tag', 10, 4);
+function serenity_add_quote_id_mail_tag($output, $name, $html, $mail_tag) {
+    if ($name === '_quote_id') {
+        $output = 'QUOTE-' . date('YmdHis');
+    }
+    if ($name === '_production_timeline') {
+        // Check current Polylang language for bilingual output
+        $lang = function_exists('pll_current_language') ? pll_current_language() : 'hu';
+        if ($lang === 'en') {
+            $output = 'Standard: 2-10 weeks | Rush (+20%): 1-2 weeks | Express (+50%): 3-7 days';
+        } else {
+            $output = 'Standard: 2-10 het | Surgos (+20%): 1-2 het | Expressz (+50%): 3-7 nap';
+        }
+    }
+    if ($name === '_admin_url') {
+        $output = admin_url('admin.php?page=flamingo_inbound');
+    }
+    return $output;
+}
+
+/**
+ * Save quote ID to Flamingo post meta
+ */
+add_action('flamingo_add_inbound', 'serenity_save_quote_meta', 10, 1);
+function serenity_save_quote_meta($args) {
+    // Get the most recent flamingo_inbound post
+    $posts = get_posts(array(
+        'post_type' => 'flamingo_inbound',
+        'posts_per_page' => 1,
+        'orderby' => 'date',
+        'order' => 'DESC',
+    ));
+    if (!empty($posts)) {
+        $post_id = $posts[0]->ID;
+        $quote_id = sprintf('QUOTE-%s-%04d', date('Ymd'), $post_id);
+        update_post_meta($post_id, '_quote_id', $quote_id);
+
+        // Save product field if present in submission
+        $submission = get_post_meta($post_id, '_field_product', true);
+        if ($submission) {
+            update_post_meta($post_id, '_product_type', $submission);
+        }
+    }
+}
+
+/**
+ * CF7 shortcode attribute filter for product context
+ */
+add_filter('shortcode_atts_wpcf7', 'serenity_cf7_product_context', 10, 3);
+function serenity_cf7_product_context($out, $pairs, $atts) {
+    if (isset($atts['product_id'])) {
+        $out['product_id'] = intval($atts['product_id']);
+    }
+    return $out;
+}
+
+/**
+ * File upload validation for pet photos
+ */
+add_filter('wpcf7_validate_file*', 'serenity_validate_pet_photos', 10, 2);
+add_filter('wpcf7_validate_file', 'serenity_validate_pet_photos', 10, 2);
+function serenity_validate_pet_photos($result, $tag) {
+    $name = $tag->name;
+    if ($name !== 'pet-photos') {
+        return $result;
+    }
+
+    if (!isset($_FILES[$name]) || empty($_FILES[$name]['name'][0])) {
+        return $result;
+    }
+
+    $files = $_FILES[$name];
+    $names = is_array($files['name']) ? $files['name'] : array($files['name']);
+    $sizes = is_array($files['size']) ? $files['size'] : array($files['size']);
+    $tmp_names = is_array($files['tmp_name']) ? $files['tmp_name'] : array($files['tmp_name']);
+
+    // Max 5 files
+    if (count($names) > 5) {
+        $result->invalidate($tag, 'Maximum 5 images allowed.');
+        return $result;
+    }
+
+    // Max 25MB total
+    $total_size = array_sum($sizes);
+    if ($total_size > 25 * 1024 * 1024) {
+        $result->invalidate($tag, 'Total file size exceeds 25MB.');
+        return $result;
+    }
+
+    // Check minimum dimensions (500px)
+    foreach ($tmp_names as $i => $tmp) {
+        if (empty($tmp)) continue;
+        $info = @getimagesize($tmp);
+        if ($info && ($info[0] < 500 || $info[1] < 500)) {
+            $result->invalidate($tag, sprintf(
+                'Image "%s" is too small (%dx%d). Minimum 500x500 pixels.',
+                $names[$i], $info[0], $info[1]
+            ));
+            return $result;
+        }
+    }
+
+    return $result;
+}
