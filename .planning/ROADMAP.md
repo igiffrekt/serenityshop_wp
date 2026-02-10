@@ -31,12 +31,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Language switcher toggles between Hungarian and English URLs
   4. Admin can log into WordPress and WooCommerce dashboards
   5. Polylang language system is configured before any content creation
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 01-01: TBD during planning
-- [ ] 01-02: TBD during planning
-- [ ] 01-03: TBD during planning
+- [ ] 01-01-PLAN.md — WordPress infrastructure: plugin installation, Polylang bilingual config, WP hardening, LiteSpeed Cache, admin roles
+- [ ] 01-02-PLAN.md — Child theme with Agntix-inspired design system + Elementor header/footer templates with language switcher
+- [ ] 01-03-PLAN.md — Homepage template (hero + placeholder sections) + Phase 1 verification checkpoint
 
 ### Phase 2: Bilingual Product Catalog
 **Goal**: Users can browse all 6 product types with photos, descriptions, pricing, and options in both languages
@@ -120,7 +120,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. WordPress Foundation Setup | 0/TBD | Not started | - |
+| 1. WordPress Foundation Setup | 0/3 | Planned | - |
 | 2. Bilingual Product Catalog | 0/TBD | Not started | - |
 | 3. Quote Request System | 0/TBD | Not started | - |
 | 4. Trust & Support Content | 0/TBD | Not started | - |
