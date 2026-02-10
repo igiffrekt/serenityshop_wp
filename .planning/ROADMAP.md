@@ -65,12 +65,12 @@ Plans:
   3. Admin receives notification email with all form data, uploaded images, and quote details
   4. Uploaded images are validated (file type, size), compressed, and securely stored
   5. User can see production timeline information (2-10 hét) on product pages and quote form
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 03-01: TBD during planning
-- [ ] 03-02: TBD during planning
-- [ ] 03-03: TBD during planning
+- [ ] 03-01-PLAN.md — Install CF7, Flamingo, WP Mail SMTP, Multilingual CF7 plugins + configure SMTP + PHP upload limits + quote ID infrastructure in functions.php
+- [ ] 03-02-PLAN.md — Build CF7 quote request form with all fields + admin/customer email templates + bilingual translations + production timeline on product pages
+- [ ] 03-03-PLAN.md — Custom Flamingo admin columns for quote overview + end-to-end Phase 3 verification checkpoint
 
 ### Phase 4: Trust & Support Content
 **Goal**: Users can access trust-building information and support channels to make informed purchasing decisions
@@ -122,7 +122,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5 → 6
 |-------|----------------|--------|-----------|
 | 1. WordPress Foundation Setup | 3/3 | ✓ Complete | 2026-02-10 |
 | 2. Bilingual Product Catalog | 3/3 | ✓ Complete | 2026-02-10 |
-| 3. Quote Request System | 0/TBD | Not started | - |
+| 3. Quote Request System | 0/3 | Planned | - |
 | 4. Trust & Support Content | 0/TBD | Not started | - |
 | 5. Line Art Research | 0/TBD | Not started | - |
 | 6. Launch Optimization | 0/TBD | Not started | - |
