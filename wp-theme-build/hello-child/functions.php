@@ -182,3 +182,39 @@ function serenity_language_switcher_shortcode( $atts ) {
     return $output;
 }
 add_shortcode( 'serenity_lang_switcher', 'serenity_language_switcher_shortcode' );
+
+/**
+ * WooCommerce Quote-Based Model Configuration
+ * Hide Add to Cart buttons and customize availability messaging
+ */
+
+// Hide Add to Cart on single product pages (quote-based model)
+add_action('woocommerce_single_product_summary', 'serenity_hide_add_to_cart', 1);
+function serenity_hide_add_to_cart() {
+    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30);
+}
+
+// Also hide Add to Cart on shop/archive pages
+add_filter('woocommerce_loop_add_to_cart_link', '__return_empty_string');
+
+// Custom "Currently unavailable" message for out-of-stock products
+add_filter('woocommerce_get_availability_text', 'serenity_custom_out_of_stock_message', 10, 2);
+function serenity_custom_out_of_stock_message($availability, $product) {
+    if (!$product->is_in_stock()) {
+        return __('Currently unavailable', 'serenity-child');
+    }
+    return $availability;
+}
+
+// Register strings for Polylang translation
+add_action('init', 'serenity_register_polylang_strings');
+function serenity_register_polylang_strings() {
+    if (function_exists('pll_register_string')) {
+        pll_register_string('out-of-stock-message', 'Currently unavailable', 'Serenity Theme');
+        pll_register_string('quote-cta-text', 'Request a Quote', 'Serenity Theme');
+        pll_register_string('quote-cta-text-hu', 'Ajanlatkeres', 'Serenity Theme');
+    }
+}
+
+// Hide "Add to cart" text from WooCommerce messages
+add_filter('woocommerce_product_single_add_to_cart_text', '__return_empty_string');
