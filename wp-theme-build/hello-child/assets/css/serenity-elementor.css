@@ -72,3 +72,32 @@
 .elementor-widget-woocommerce-products .products .product:hover {
     box-shadow: 0 4px 20px rgba(20, 20, 20, 0.08);
 }
+
+/* ===== Elementor Product Page Overrides ===== */
+
+/* Hide any residual Add to Cart elements in Elementor */
+.elementor-widget-woocommerce-product-add-to-cart {
+    display: none !important;
+}
+
+/* Product page container max-width */
+.elementor-location-single .elementor-section {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Quote CTA button styling */
+.serenity-quote-cta .elementor-button {
+    background-color: var(--serenity-charcoal) !important;
+    color: var(--serenity-white) !important;
+    border-radius: var(--serenity-radius-md) !important;
+    padding: var(--serenity-space-sm) var(--serenity-space-lg) !important;
+    font-weight: 600 !important;
+    font-size: 1rem !important;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.serenity-quote-cta .elementor-button:hover {
+    opacity: 0.9;
+}
