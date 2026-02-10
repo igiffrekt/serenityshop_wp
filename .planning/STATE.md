@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** A vasarlo egyszeruen es gyorsan tudjon szemelyre szabott kisallat emleket rendelni — kepfeloltestol az arajanllatig — anelkul, hogy DM-ben kelljen egyeztetni.
-**Current focus:** Phase 4 COMPLETE — Trust & Support Content (FAQ, Payment Info, Privacy Policy, Contact Links)
+**Current focus:** Phase 6 IN PROGRESS — Launch Optimization (LiteSpeed Cache, SEO, Final Checks)
 
 ## Current Position
 
-Phase: 4 of 6 (Trust Support Content) — COMPLETE
-Plan: 2 of 2 complete in current phase (executed out of order: P02 first, then P01)
-Status: All Phase 4 trust-building content deployed. FAQ pages (15 Q&A items), Payment Info pages (bank transfer + Revolut), GDPR privacy policy, and contact links (Instagram + email) all live and bilingual. Accordion widget re-enabled for FAQ structure.
-Last activity: 2026-02-10 — Phase 4 Plan 01 execution complete (FAQ & Payment Info)
+Phase: 6 of 6 (Launch Optimization) — IN PROGRESS
+Plan: 2 of 3 complete in current phase (P01 LiteSpeed Cache, P02 SEO & Structured Data)
+Status: Rank Math SEO installed with Product schema, XML sitemap, brand filter, and bilingual meta tags. LiteSpeed Cache configured for mobile performance. Plan 03 (Final Pre-launch Checks) remaining.
+Last activity: 2026-02-11 — Phase 6 Plan 02 execution complete (SEO & Structured Data)
 
-Progress: [████████░░] 92%
+Progress: [█████████░] 95%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 12
-- Average duration: ~11 min
-- Total execution time: ~2.8 hours
+- Total plans completed: 14
+- Average duration: ~10 min
+- Total execution time: ~3 hours
 
 **By Phase:**
 
@@ -32,26 +32,24 @@ Progress: [████████░░] 92%
 | 3 | 3/3 | ~38m | ~13m |
 | 4 | 2/2 | ~17m | ~9m |
 | 5 | 1/1 | ~2m | ~2m |
+| 6 | 2/3 | ~10m | ~5m |
 
 **Recent Executions:**
 
 | Plan | Duration | Tasks | Notes |
 |------|----------|-------|-------|
-| 02-03 | ~30m | 3 | EN translations, Polylang+WC shop fix, verification |
-| 03-01 | ~20m | 3 | CF7/Flamingo/SMTP plugins, Brevo config, PHP infrastructure |
-| 03-02 | 3m | 2 | CF7 quote form UI, bilingual strings, production timeline |
 | 03-03 | ~15m | 2 | Custom Flamingo columns, empty list fix, end-to-end verification |
 | 05-01 | 2m | 2 | Line art research report, pricing/phased approach |
 | 04-02 | 7m | 2 | GDPR privacy policy (HU+EN), Instagram/email contact links |
 | 04-01 | 10m | 2 | FAQ pages (15 items), Payment Info, accordion widget re-enabled |
+| 06-01 | 5m | 1 | LiteSpeed Cache mobile performance optimization |
+| 06-02 | 5m | 1 | Rank Math SEO, Product schema, sitemap, meta tags |
 
 **Recent Trend:**
-- Last 7 plans: 03-01, 03-02, 03-03, 05-01, 04-02, 04-01 (all complete)
-- Trend: Phase 4 completed (10m + 7m = 17m total). Content-heavy phases faster than integration work
-- Note: Phase 4 plans executed out of order (P02 before P01) — both now complete
+- Last 6 plans: 05-01, 04-02, 04-01, 06-01, 06-02 (all complete)
+- Trend: Phase 6 launch optimization plans executing fast (~5m each). Server-side config work is efficient.
 
 *Updated after each plan completion*
-| Phase 04-trust-support-content P01 | 10 min | 2 tasks | 4 pages |
 
 ## Accumulated Context
 
@@ -87,6 +85,10 @@ Recent decisions affecting current work:
 - [Phase 04-01]: HTML details/summary accordion for FAQ (semantic, accessible, works without JavaScript, Elementor-compatible)
 - [Phase 04-01]: Payment placeholders (bank name, IBAN, Revolut username) clearly marked with [placeholder] for business owner replacement
 - [Phase 04-01]: 15 FAQ items in 4 categories cover common customer questions (ordering, payment, delivery, products)
+- [Phase 06-02]: Rank Math SEO (free) for Product schema, XML sitemap, and meta tag management
+- [Phase 06-02]: EN product SKUs use -EN suffix (SRN-SZOBOR-EN) for WooCommerce unique SKU constraint
+- [Phase 06-02]: Rank Math wizard completed via WP-CLI option update (no browser setup wizard needed)
+- [Phase 06-02]: LiteSpeed cache purge required after Rank Math activation for sitemap to work
 
 ### Pending Todos
 
@@ -106,8 +108,8 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-10 (Phase 4 COMPLETE — both plans executed)
-Stopped at: Completed 04-01-PLAN.md — FAQ & Payment Info (executed after 04-02)
+Last session: 2026-02-11 (Phase 6 Plan 02 complete — SEO & Structured Data)
+Stopped at: Completed 06-02-PLAN.md — Rank Math SEO with Product schema, sitemap, meta tags
 Resume file: None
 
-**Note:** Phase 4 plans executed out of order (04-02 first, then 04-01). Both complete.
+**Next:** Phase 6 Plan 03 (Final Pre-launch Checks) — last plan in the project.
