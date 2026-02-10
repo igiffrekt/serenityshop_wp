@@ -87,7 +87,6 @@ function serenity_disable_unused_elementor_widgets( $widgets_manager ) {
         'soundcloud',       // Not needed
         'toggle',           // Rarely used
         'tabs',             // Rarely used
-        'accordion',        // Will use if needed in FAQ (Phase 4), skip for now
         'progress',         // Not needed
         'counter',          // Not needed
         'alert',            // Not needed
@@ -459,6 +458,24 @@ function serenity_production_timeline_display() {
     }
     echo '</ul>';
     echo '</div>';
+}
+
+/**
+ * Register trust content strings for Polylang translation
+ * Phase 4: Privacy policy, contact info, trust pages
+ */
+add_action('init', 'serenity_register_trust_content_strings');
+function serenity_register_trust_content_strings() {
+    if (!function_exists('pll_register_string')) return;
+
+    // Footer/nav labels
+    pll_register_string('privacy-policy-label', 'Privacy Policy', 'Serenity Trust Content');
+    pll_register_string('payment-info-label', 'Payment Information', 'Serenity Trust Content');
+    pll_register_string('faq-label', 'FAQ', 'Serenity Trust Content');
+    pll_register_string('contact-email-label', 'Email', 'Serenity Trust Content');
+    pll_register_string('contact-instagram-label', 'Instagram', 'Serenity Trust Content');
+    pll_register_string('follow-instagram', 'Follow us on Instagram', 'Serenity Trust Content');
+    pll_register_string('contact-us', 'Contact us', 'Serenity Trust Content');
 }
 
 /**
