@@ -89,6 +89,24 @@
 
 **Mobile**: Stack columns vertically, center-align text
 
+### Phase 4 Footer Links (Trust & Contact)
+
+**Updated footer link URLs** to use when editing the footer template:
+
+**Column 2 (Links):**
+- Kezdőlap / Home: `/` or `/en/`
+- Termékeink / Products: `/shop/` or `/en/shop/`
+- Árajánlat / Quote: Link to quote form page when created
+- Adatvédelmi tájékoztató / Privacy Policy: `/adatvedelmi-tajekoztato/` or `/en/privacy-policy-2/`
+- Fizetési információk / Payment Information: `/fizetesi-informaciok/` or `/en/payment-information/` (when created in Phase 4)
+- GYIK / FAQ: `/gyik/` or `/en/faq/` (when created in Phase 4)
+
+**Column 3 (Contact):**
+- Email: `mailto:info@serenityhu.com` [placeholder - update with real email]
+- Instagram: `https://instagram.com/serenity.memorials` [placeholder - update with real Instagram handle]
+
+**Note**: Instagram URL and email are placeholders from research. Update with real business contact information before launch.
+
 ### 3. Polylang Menu Assignment
 
 **Important**: The Nav Menu widget should automatically switch between HU/EN menus based on current language (Polylang handles this). If not working:
