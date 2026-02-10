@@ -2,7 +2,10 @@
    Serenity Design System
    Based on Agntix "Modern Shop" aesthetic
    Colors: #F4F0EA (warm beige), #FFFFFF (white), #141414 (charcoal)
-   Font: Inter
+   Font: Inter (loaded via Google Fonts with font-display:swap by Elementor)
+
+   Performance: Inter font uses font-display:swap to prevent FOIT (Flash of
+   Invisible Text). Elementor automatically loads Google Fonts with this setting.
    ========================================================================== */
 
 :root {
