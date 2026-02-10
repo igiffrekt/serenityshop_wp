@@ -384,3 +384,79 @@ function serenity_validate_pet_photos($result, $tag) {
 
     return $result;
 }
+
+/**
+ * Register quote form strings for Polylang translation
+ */
+add_action('init', 'serenity_register_quote_form_strings');
+function serenity_register_quote_form_strings() {
+    if (!function_exists('pll_register_string')) return;
+
+    // Form section headers
+    pll_register_string('quote-form-info', 'Your Information', 'Serenity Quote Form');
+    pll_register_string('quote-form-product', 'Product Details', 'Serenity Quote Form');
+    pll_register_string('quote-form-photos', 'Pet Photos', 'Serenity Quote Form');
+    pll_register_string('quote-form-additional', 'Additional Information', 'Serenity Quote Form');
+
+    // Form labels
+    pll_register_string('quote-your-name', 'Your name', 'Serenity Quote Form');
+    pll_register_string('quote-email', 'Email address', 'Serenity Quote Form');
+    pll_register_string('quote-phone', 'Phone number', 'Serenity Quote Form');
+    pll_register_string('quote-choose-product', 'Choose product', 'Serenity Quote Form');
+    pll_register_string('quote-options', 'Product options', 'Serenity Quote Form');
+    pll_register_string('quote-urgency', 'Production urgency', 'Serenity Quote Form');
+    pll_register_string('quote-upload', 'Upload pet photos (max 5 images, 5MB each, JPG/PNG/WebP)', 'Serenity Quote Form');
+    pll_register_string('quote-notes', 'Tell us about your pet and any special requests', 'Serenity Quote Form');
+    pll_register_string('quote-referral', 'How did you find us?', 'Serenity Quote Form');
+    pll_register_string('quote-submit', 'Send Quote Request', 'Serenity Quote Form');
+
+    // Email template strings
+    pll_register_string('quote-email-subject', 'Quote Request Received', 'Serenity Quote Form');
+    pll_register_string('quote-email-dear', 'Dear', 'Serenity Quote Form');
+    pll_register_string('quote-email-thanks', 'Thank you for your quote request! We have received your inquiry for a custom', 'Serenity Quote Form');
+    pll_register_string('quote-email-next', 'We will review your pet photos and product requirements within 1-2 business days and send you a personalized quote via email.', 'Serenity Quote Form');
+
+    // Production timeline
+    pll_register_string('production-timeline-label', 'Production timeline', 'Serenity Quote Form');
+    pll_register_string('production-timeline-standard', 'Standard: 2-10 weeks', 'Serenity Quote Form');
+    pll_register_string('production-timeline-rush', 'Rush (+20%): 1-2 weeks', 'Serenity Quote Form');
+    pll_register_string('production-timeline-express', 'Express (+50%): 3-7 days', 'Serenity Quote Form');
+}
+
+/**
+ * Display production timeline on single product pages
+ */
+add_action('woocommerce_single_product_summary', 'serenity_production_timeline_display', 35);
+function serenity_production_timeline_display() {
+    $lang = function_exists('pll_current_language') ? pll_current_language() : 'hu';
+
+    if ($lang === 'en') {
+        $title = 'Production Timeline';
+        $items = array(
+            array('label' => 'Standard', 'time' => '2-10 weeks', 'note' => ''),
+            array('label' => 'Rush', 'time' => '1-2 weeks', 'note' => '+20% surcharge'),
+            array('label' => 'Express', 'time' => '3-7 days', 'note' => '+50% surcharge'),
+        );
+    } else {
+        $title = 'Gyartasi idovonal';
+        $items = array(
+            array('label' => 'Standard', 'time' => '2-10 het', 'note' => ''),
+            array('label' => 'Surgos', 'time' => '1-2 het', 'note' => '+20% felar'),
+            array('label' => 'Expressz', 'time' => '3-7 nap', 'note' => '+50% felar'),
+        );
+    }
+
+    echo '<div class="serenity-production-timeline">';
+    echo '<h4>' . esc_html($title) . '</h4>';
+    echo '<ul>';
+    foreach ($items as $item) {
+        echo '<li>';
+        echo '<strong>' . esc_html($item['label']) . '</strong>: ' . esc_html($item['time']);
+        if ($item['note']) {
+            echo ' <span class="timeline-note">(' . esc_html($item['note']) . ')</span>';
+        }
+        echo '</li>';
+    }
+    echo '</ul>';
+    echo '</div>';
+}
