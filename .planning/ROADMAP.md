@@ -108,10 +108,12 @@ Plans:
   1. Website achieves PageSpeed Insights mobile score of 90+ on product and quote pages
   2. Website has sitemap.xml, meta tags, and structured data for products
   3. Both language versions are indexed by Google with correct hreflang tags
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 06-01: TBD during planning
+- [ ] 06-01-PLAN.md — LiteSpeed Cache performance optimization (mobile cache, async CSS, JS defer, WebP, QUIC.cloud)
+- [ ] 06-02-PLAN.md — Rank Math SEO installation, Product schema with brand, XML sitemap, meta tags for all pages
+- [ ] 06-03-PLAN.md — Bilingual hreflang verification, Product schema validation, PageSpeed 90+ confirmation, Search Console readiness
 
 ## Progress
 
