@@ -565,3 +565,83 @@ function serenity_set_product_brand( $entity ) {
     );
     return $entity;
 }
+
+/**
+ * Add x-default hreflang tag pointing to Hungarian (default language)
+ * Polylang Pro generates hu/en hreflang tags but not x-default by default
+ */
+add_filter( 'pll_rel_hreflang_attributes', 'serenity_add_xdefault_hreflang' );
+function serenity_add_xdefault_hreflang( $hreflangs ) {
+    // x-default should point to the default language (Hungarian)
+    if ( isset( $hreflangs['hu'] ) ) {
+        $hreflangs['x-default'] = $hreflangs['hu'];
+    }
+    return $hreflangs;
+}
+
+/**
+ * Add hreflang annotations to Rank Math XML sitemap
+ * Polylang Pro + Rank Math require explicit sitemap URL filtering
+ */
+add_filter( 'rank_math/sitemap/entry', 'serenity_add_sitemap_hreflang', 10, 3 );
+function serenity_add_sitemap_hreflang( $url, $type, $object ) {
+    // Only process if Polylang is active
+    if ( ! function_exists( 'pll_get_post_translations' ) && ! function_exists( 'pll_get_term_translations' ) ) {
+        return $url;
+    }
+
+    $translations = array();
+    $post_id = null;
+
+    // Get translations based on object type
+    if ( $type === 'post' && isset( $object->ID ) ) {
+        $post_id = $object->ID;
+        $translations = function_exists( 'pll_get_post_translations' ) ? pll_get_post_translations( $post_id ) : array();
+    } elseif ( $type === 'term' && isset( $object->term_id ) ) {
+        $translations = function_exists( 'pll_get_term_translations' ) ? pll_get_term_translations( $object->term_id ) : array();
+    }
+
+    if ( empty( $translations ) ) {
+        return $url;
+    }
+
+    // Build hreflang alternates array
+    $hreflang_alternates = array();
+    foreach ( $translations as $lang => $translation_id ) {
+        if ( $type === 'post' ) {
+            $translation_url = get_permalink( $translation_id );
+        } elseif ( $type === 'term' ) {
+            $translation_url = get_term_link( $translation_id );
+        }
+
+        if ( $translation_url && ! is_wp_error( $translation_url ) ) {
+            $hreflang_alternates[] = array(
+                'hreflang' => $lang,
+                'href'     => $translation_url,
+            );
+        }
+    }
+
+    // Add x-default pointing to Hungarian (default language)
+    if ( isset( $translations['hu'] ) ) {
+        if ( $type === 'post' ) {
+            $default_url = get_permalink( $translations['hu'] );
+        } elseif ( $type === 'term' ) {
+            $default_url = get_term_link( $translations['hu'] );
+        }
+
+        if ( $default_url && ! is_wp_error( $default_url ) ) {
+            $hreflang_alternates[] = array(
+                'hreflang' => 'x-default',
+                'href'     => $default_url,
+            );
+        }
+    }
+
+    // Add alternates to URL entry if any exist
+    if ( ! empty( $hreflang_alternates ) ) {
+        $url['alternates'] = $hreflang_alternates;
+    }
+
+    return $url;
+}
