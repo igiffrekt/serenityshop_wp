@@ -1,0 +1,184 @@
+<?php
+/**
+ * Serenity Child Theme Functions
+ *
+ * Child theme for Hello Elementor — Serenity pet memorial webshop.
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+define( 'SERENITY_CHILD_VERSION', '1.0.0' );
+define( 'SERENITY_CHILD_DIR', get_stylesheet_directory() );
+define( 'SERENITY_CHILD_URI', get_stylesheet_directory_uri() );
+
+/**
+ * Enqueue parent and child theme styles
+ */
+function serenity_enqueue_styles() {
+    // Parent theme stylesheet
+    wp_enqueue_style(
+        'hello-elementor',
+        get_template_directory_uri() . '/style.css',
+        array(),
+        wp_get_theme( 'hello-elementor' )->get( 'Version' )
+    );
+
+    // Child theme stylesheet (declaration only)
+    wp_enqueue_style(
+        'serenity-child',
+        get_stylesheet_directory_uri() . '/style.css',
+        array( 'hello-elementor' ),
+        SERENITY_CHILD_VERSION
+    );
+
+    // Base design system (colors, typography, spacing)
+    wp_enqueue_style(
+        'serenity-base',
+        SERENITY_CHILD_URI . '/assets/css/serenity-base.css',
+        array( 'serenity-child' ),
+        SERENITY_CHILD_VERSION
+    );
+
+    // Elementor-specific overrides
+    wp_enqueue_style(
+        'serenity-elementor',
+        SERENITY_CHILD_URI . '/assets/css/serenity-elementor.css',
+        array( 'serenity-base' ),
+        SERENITY_CHILD_VERSION
+    );
+}
+add_action( 'wp_enqueue_scripts', 'serenity_enqueue_styles' );
+
+/**
+ * Load child theme text domain for translations
+ */
+function serenity_load_textdomain() {
+    load_child_theme_textdomain(
+        'serenity-child',
+        SERENITY_CHILD_DIR . '/languages'
+    );
+}
+add_action( 'after_setup_theme', 'serenity_load_textdomain' );
+
+/**
+ * Register Elementor global colors and fonts via Elementor kit
+ * This sets the default Design System in Elementor editor
+ */
+function serenity_register_elementor_defaults( $kit ) {
+    // Global colors will be set via Elementor UI > Site Settings > Global Colors
+    // This function registers theme support for Elementor features
+}
+
+/**
+ * Enable Elementor Container experiment (modern layout, no legacy Section/Column)
+ * Note: Container is stable and active by default in Elementor 3.35.x+
+ * Experiments are configured via options, not this hook
+ */
+
+/**
+ * Disable unused Elementor widgets for better performance
+ */
+function serenity_disable_unused_elementor_widgets( $widgets_manager ) {
+    // Unregister widgets not needed for pet memorial shop
+    $unused_widgets = array(
+        'google-maps',      // Not needed
+        'soundcloud',       // Not needed
+        'toggle',           // Rarely used
+        'tabs',             // Rarely used
+        'accordion',        // Will use if needed in FAQ (Phase 4), skip for now
+        'progress',         // Not needed
+        'counter',          // Not needed
+        'alert',            // Not needed
+        'audio',            // Not needed
+    );
+
+    foreach ( $unused_widgets as $widget_name ) {
+        $widgets_manager->unregister( $widget_name );
+    }
+}
+add_action( 'elementor/widgets/register', 'serenity_disable_unused_elementor_widgets', 15 );
+
+/**
+ * Theme setup — add support for common WordPress features
+ */
+function serenity_theme_setup() {
+    // Featured images
+    add_theme_support( 'post-thumbnails' );
+
+    // WooCommerce support
+    add_theme_support( 'woocommerce' );
+    add_theme_support( 'wc-product-gallery-zoom' );
+    add_theme_support( 'wc-product-gallery-lightbox' );
+    add_theme_support( 'wc-product-gallery-slider' );
+
+    // Title tag managed by WordPress
+    add_theme_support( 'title-tag' );
+
+    // HTML5 markup
+    add_theme_support( 'html5', array(
+        'search-form',
+        'comment-form',
+        'comment-list',
+        'gallery',
+        'caption',
+        'style',
+        'script',
+    ) );
+
+    // Custom logo
+    add_theme_support( 'custom-logo', array(
+        'height'      => 100,
+        'width'       => 350,
+        'flex-height' => true,
+        'flex-width'  => true,
+    ) );
+}
+add_action( 'after_setup_theme', 'serenity_theme_setup' );
+
+/**
+ * Custom Polylang language switcher shortcode for Elementor
+ * Renders "HU / EN" text labels (not flags) per user decision
+ */
+function serenity_language_switcher_shortcode( $atts ) {
+    if ( ! function_exists( 'pll_the_languages' ) ) {
+        return '';
+    }
+
+    $languages = pll_the_languages( array(
+        'show_flags'       => 0,
+        'show_names'       => 1,
+        'display_names_as' => 'slug',
+        'hide_if_empty'    => 0,
+        'echo'             => 0,
+        'raw'              => 1,
+    ) );
+
+    if ( empty( $languages ) ) {
+        return '';
+    }
+
+    $output = '<div class="serenity-lang-switcher">';
+    $items = array();
+
+    foreach ( $languages as $lang ) {
+        $class = $lang['current_lang'] ? 'lang-active' : '';
+        $slug  = strtoupper( $lang['slug'] );
+        $url   = esc_url( $lang['url'] );
+        $items[] = sprintf(
+            '<a href="%s" class="lang-item %s" hreflang="%s" lang="%s">%s</a>',
+            $url,
+            $class,
+            esc_attr( $lang['slug'] ),
+            esc_attr( $lang['slug'] ),
+            esc_html( $slug )
+        );
+    }
+
+    $output .= implode( ' <span class="lang-sep">/</span> ', $items );
+    $output .= '</div>';
+
+    return $output;
+}
+add_shortcode( 'serenity_lang_switcher', 'serenity_language_switcher_shortcode' );

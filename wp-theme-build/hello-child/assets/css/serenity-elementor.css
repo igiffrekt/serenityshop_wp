@@ -1,0 +1,74 @@
+/* ==========================================================================
+   Elementor-Specific Overrides for Serenity Theme
+   Ensures Elementor widgets match the Agntix aesthetic
+   ========================================================================== */
+
+/* Container defaults — use Agntix spacing */
+.elementor-element .e-con {
+    --padding-top: 0px;
+    --padding-right: 0px;
+    --padding-bottom: 0px;
+    --padding-left: 0px;
+}
+
+/* Heading widget — match Serenity typography */
+.elementor-widget-heading .elementor-heading-title {
+    font-family: var(--serenity-font-primary);
+    color: var(--serenity-charcoal);
+}
+
+/* Button widget — Serenity style */
+.elementor-widget-button .elementor-button {
+    font-family: var(--serenity-font-primary);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-radius: 0;
+    padding: 0.875rem 2rem;
+    transition: all var(--serenity-transition);
+}
+
+/* Text editor widget */
+.elementor-widget-text-editor {
+    font-family: var(--serenity-font-primary);
+    color: var(--serenity-dark-gray);
+    line-height: 1.6;
+}
+
+/* Image widget — clean, no extra borders */
+.elementor-widget-image img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Navigation widget — clean horizontal nav */
+.elementor-nav-menu--main .elementor-nav-menu a {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-sm);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--serenity-charcoal);
+}
+
+.elementor-nav-menu--main .elementor-nav-menu a:hover {
+    color: var(--serenity-mid-gray);
+}
+
+/* Mobile menu offcanvas */
+@media (max-width: 1024px) {
+    .elementor-menu-toggle {
+        color: var(--serenity-charcoal);
+    }
+}
+
+/* WooCommerce product cards in Elementor */
+.elementor-widget-woocommerce-products .products .product {
+    background-color: var(--serenity-white);
+    border: 1px solid var(--serenity-light-gray);
+    transition: box-shadow var(--serenity-transition);
+}
+
+.elementor-widget-woocommerce-products .products .product:hover {
+    box-shadow: 0 4px 20px rgba(20, 20, 20, 0.08);
+}
