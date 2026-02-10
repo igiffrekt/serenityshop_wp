@@ -5,23 +5,23 @@
 See: .planning/PROJECT.md (updated 2026-02-09)
 
 **Core value:** A vasarlo egyszeruen es gyorsan tudjon szemelyre szabott kisallat emleket rendelni — kepfeloltestol az arajanllatig — anelkul, hogy DM-ben kelljen egyeztetni.
-**Current focus:** Phase 5 COMPLETE — Line Art Research
+**Current focus:** Phase 4 Plan 02 COMPLETE — Privacy Policy & Contact Links
 
 ## Current Position
 
-Phase: 5 of 6 (Line Art Research) — COMPLETE
-Plan: 1 of 1 complete in current phase
-Status: Line art research report delivered. Comprehensive evaluation of 10+ tools/services with pricing recommendation (5,000-7,500 HUF), phased approach (manual → API automation), and actionable next steps. All 3 Phase 5 success criteria met.
-Last activity: 2026-02-10 — Phase 5 Plan 01 execution complete
+Phase: 4 of 6 (Trust Support Content)
+Plan: 2 of 2 complete in current phase — Phase 4 COMPLETE
+Status: GDPR-compliant bilingual privacy policy created with comprehensive Hungarian legal requirements (data controller, legal basis, retention periods, NAIH authority, data subject rights). Instagram and email contact links added to navigation menus. Trust content Polylang strings registered.
+Last activity: 2026-02-10 — Phase 4 Plan 02 execution complete
 
-Progress: [████████░░] 83%
+Progress: [████████░░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10
-- Average duration: ~13 min
-- Total execution time: ~2.5 hours
+- Total plans completed: 11
+- Average duration: ~11 min
+- Total execution time: ~2.6 hours
 
 **By Phase:**
 
@@ -30,24 +30,26 @@ Progress: [████████░░] 83%
 | 1 | 3/3 | ~47m | ~16m |
 | 2 | 3/3 | ~60m | ~20m |
 | 3 | 3/3 | ~38m | ~13m |
+| 4 | 2/2 | ~7m | ~7m |
 | 5 | 1/1 | ~2m | ~2m |
 
 **Recent Executions:**
 
 | Plan | Duration | Tasks | Notes |
 |------|----------|-------|-------|
-| 02-02 | ~20m | 2 | 6 HU products, add-ons config, functions.php fix |
 | 02-03 | ~30m | 3 | EN translations, Polylang+WC shop fix, verification |
 | 03-01 | ~20m | 3 | CF7/Flamingo/SMTP plugins, Brevo config, PHP infrastructure |
 | 03-02 | 3m | 2 | CF7 quote form UI, bilingual strings, production timeline |
 | 03-03 | ~15m | 2 | Custom Flamingo columns, empty list fix, end-to-end verification |
+| 05-01 | 2m | 2 | Line art research report, pricing/phased approach |
+| 04-02 | 7m | 2 | GDPR privacy policy (HU+EN), Instagram/email contact links |
 
 **Recent Trend:**
-- Last 5 plans: 03-01, 03-02, 03-03, 05-01 (all complete)
-- Trend: Phase 5 highly efficient (2m), research-only plan with no implementation work
+- Last 6 plans: 03-01, 03-02, 03-03, 05-01, 04-02 (all complete)
+- Trend: Phase 4 and 5 highly efficient (research + legal content, no complex integrations)
 
 *Updated after each plan completion*
-| Phase 05-line-art-research P01 | 2 min | 2 tasks | 1 files |
+| Phase 04-trust-support-content P02 | 7 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -77,15 +79,20 @@ Recent decisions affecting current work:
 - [Phase 03]: Flamingo admin columns use merge pattern (preserve + insert) vs replace pattern to maintain internal columns
 - [Phase 05-line-art-research]: Pricing recommendation: 5,000-7,500 HUF per photo for line art service with 70-80% gross margin
 - [Phase 05-line-art-research]: Phased approach: manual workflow validation first (free tools), API automation only after >100 requests/month confirmed
+- [Phase 04-trust-support-content]: Instagram (serenity.memorials) and email (info@serenityhu.com) are placeholders — update with real business contact info before launch
+- [Phase 04-trust-support-content]: Privacy policy data controller info (business name, address) are placeholders — update with real business info before launch
+- [Phase 04-trust-support-content]: WordPress privacy policy setting (wp_page_for_privacy_policy) points to HU page (ID 53)
 
 ### Pending Todos
 
-- Complete Elementor header/footer templates in UI (see wp-theme-build/TEMPLATE-SETUP.md)
+- Complete Elementor header/footer templates in UI (see wp-theme-build/TEMPLATE-SETUP.md — now includes Phase 4 footer links)
 - Translate Polylang strings in WP admin > Languages > String translations: "Currently unavailable" > "Jelenleg nem erheto"
 - Create editor user account when needed via Users > Add New with "Shop Content Editor" role
 - Replace hero gradient with actual pet memorial photo when content ready
 - Verify/adjust product prices (only szobor 63,000 Ft confirmed — others are estimates)
 - Upload product images (currently no featured images on products)
+- Update placeholder contact info: Instagram handle, email address in navigation menus and privacy policy
+- Update placeholder privacy policy info: business name, address, hosting provider name
 
 ### Blockers/Concerns
 
@@ -93,6 +100,6 @@ Recent decisions affecting current work:
 
 ## Session Continuity
 
-Last session: 2026-02-10 (Phase 5 COMPLETE)
-Stopped at: Completed 05-01-PLAN.md — Line Art Research Report delivered
+Last session: 2026-02-10 (Phase 4 COMPLETE)
+Stopped at: Completed 04-02-PLAN.md — Privacy Policy & Contact Links
 Resume file: None
