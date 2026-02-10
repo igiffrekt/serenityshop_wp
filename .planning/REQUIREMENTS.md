@@ -99,38 +99,38 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| PROD-01 | — | Pending |
-| PROD-02 | — | Pending |
-| PROD-03 | — | Pending |
-| PROD-04 | — | Pending |
-| PROD-05 | — | Pending |
-| QUOT-01 | — | Pending |
-| QUOT-02 | — | Pending |
-| QUOT-03 | — | Pending |
-| QUOT-04 | — | Pending |
-| QUOT-05 | — | Pending |
-| QUOT-06 | — | Pending |
-| LANG-01 | — | Pending |
-| LANG-02 | — | Pending |
-| LANG-03 | — | Pending |
-| TRST-01 | — | Pending |
-| TRST-02 | — | Pending |
-| TRST-03 | — | Pending |
-| TRST-04 | — | Pending |
-| TRST-05 | — | Pending |
-| FNDN-01 | — | Pending |
-| FNDN-02 | — | Pending |
-| FNDN-03 | — | Pending |
-| FNDN-04 | — | Pending |
-| FNDN-05 | — | Pending |
-| LART-01 | — | Pending |
-| LART-02 | — | Pending |
+| PROD-01 | Phase 2 | Pending |
+| PROD-02 | Phase 2 | Pending |
+| PROD-03 | Phase 2 | Pending |
+| PROD-04 | Phase 2 | Pending |
+| PROD-05 | Phase 2 | Pending |
+| QUOT-01 | Phase 3 | Pending |
+| QUOT-02 | Phase 3 | Pending |
+| QUOT-03 | Phase 3 | Pending |
+| QUOT-04 | Phase 3 | Pending |
+| QUOT-05 | Phase 3 | Pending |
+| QUOT-06 | Phase 3 | Pending |
+| LANG-01 | Phase 2 | Pending |
+| LANG-02 | Phase 2 | Pending |
+| LANG-03 | Phase 1 | Pending |
+| TRST-01 | Phase 4 | Pending |
+| TRST-02 | Phase 4 | Pending |
+| TRST-03 | Phase 4 | Pending |
+| TRST-04 | Phase 4 | Pending |
+| TRST-05 | Phase 4 | Pending |
+| FNDN-01 | Phase 6 | Pending |
+| FNDN-02 | Phase 1 | Pending |
+| FNDN-03 | Phase 3 | Pending |
+| FNDN-04 | Phase 1 | Pending |
+| FNDN-05 | Phase 6 | Pending |
+| LART-01 | Phase 5 | Pending |
+| LART-02 | Phase 5 | Pending |
 
 **Coverage:**
 - v1 requirements: 26 total
-- Mapped to phases: 0
-- Unmapped: 26 ⚠️
+- Mapped to phases: 26
+- Unmapped: 0
 
 ---
 *Requirements defined: 2026-02-09*
-*Last updated: 2026-02-09 after initial definition*
+*Last updated: 2026-02-09 after roadmap creation*
