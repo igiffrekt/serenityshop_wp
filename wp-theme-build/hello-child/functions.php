@@ -460,3 +460,66 @@ function serenity_production_timeline_display() {
     echo '</ul>';
     echo '</div>';
 }
+
+/**
+ * Custom Flamingo admin columns for quote overview
+ */
+add_filter('manage_flamingo_inbound_posts_columns', 'serenity_flamingo_columns');
+function serenity_flamingo_columns($columns) {
+    $new_columns = array();
+    $new_columns['cb'] = $columns['cb'];
+    $new_columns['title'] = $columns['title'];
+    $new_columns['quote_id'] = __('Quote ID', 'serenity-child');
+    $new_columns['product'] = __('Product', 'serenity-child');
+    $new_columns['urgency'] = __('Urgency', 'serenity-child');
+    if (isset($columns['date'])) {
+        $new_columns['date'] = $columns['date'];
+    }
+    return $new_columns;
+}
+
+add_action('manage_flamingo_inbound_posts_custom_column', 'serenity_flamingo_column_content', 10, 2);
+function serenity_flamingo_column_content($column, $post_id) {
+    switch ($column) {
+        case 'quote_id':
+            $quote_id = get_post_meta($post_id, '_quote_id', true);
+            echo $quote_id ? esc_html($quote_id) : '&mdash;';
+            break;
+
+        case 'product':
+            // Flamingo stores fields in post meta under _field_{name}
+            // Try post meta first, then Flamingo's internal storage
+            $product = get_post_meta($post_id, '_field_product', true);
+            if (!$product) {
+                // Try Flamingo's serialized meta
+                $meta = get_post_meta($post_id, '_meta', true);
+                if (is_array($meta) && isset($meta['product'])) {
+                    $product = $meta['product'];
+                }
+            }
+            echo $product ? esc_html($product) : '&mdash;';
+            break;
+
+        case 'urgency':
+            $urgency = get_post_meta($post_id, '_field_urgency', true);
+            if (!$urgency) {
+                $meta = get_post_meta($post_id, '_meta', true);
+                if (is_array($meta) && isset($meta['urgency'])) {
+                    $urgency = $meta['urgency'];
+                }
+            }
+            if ($urgency) {
+                // Color code urgency for quick visual
+                if (stripos($urgency, 'express') !== false || stripos($urgency, 'expressz') !== false) {
+                    echo '<span style="color:#d32f2f;font-weight:600;">' . esc_html($urgency) . '</span>';
+                } elseif (stripos($urgency, 'rush') !== false || stripos($urgency, 'surgos') !== false) {
+                    echo '<span style="color:#f57c00;font-weight:600;">' . esc_html($urgency) . '</span>';
+                } else {
+                    echo esc_html($urgency);
+                }
+            } else {
+                echo '&mdash;';
+            }
+            break;
+    }
+}
