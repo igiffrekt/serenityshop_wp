@@ -184,6 +184,60 @@ function serenity_language_switcher_shortcode( $atts ) {
 add_shortcode( 'serenity_lang_switcher', 'serenity_language_switcher_shortcode' );
 
 /**
+ * Polylang + WooCommerce page integration
+ * Translates WooCommerce page IDs (shop, cart, checkout) based on current language.
+ * This replaces the "Polylang for WooCommerce" addon for basic page translation.
+ */
+add_filter( 'option_woocommerce_shop_page_id', 'serenity_pll_wc_page_id' );
+add_filter( 'option_woocommerce_cart_page_id', 'serenity_pll_wc_page_id' );
+add_filter( 'option_woocommerce_checkout_page_id', 'serenity_pll_wc_page_id' );
+add_filter( 'option_woocommerce_myaccount_page_id', 'serenity_pll_wc_page_id' );
+function serenity_pll_wc_page_id( $page_id ) {
+    if ( function_exists( 'pll_get_post' ) && $page_id ) {
+        $translated = pll_get_post( $page_id );
+        if ( $translated ) {
+            return $translated;
+        }
+    }
+    return $page_id;
+}
+
+/**
+ * Fix Polylang + WooCommerce shop page query conflict.
+ *
+ * Polylang re-injects page_id after WooCommerce clears it during pre_get_posts,
+ * causing the product archive query to include "wp_posts.ID = <shop_page_id>"
+ * which returns 0 products. This hook runs late (priority 99) to ensure the
+ * page_id constraint is removed for translated shop pages.
+ */
+add_action( 'pre_get_posts', 'serenity_fix_pll_wc_shop_query', 99 );
+function serenity_fix_pll_wc_shop_query( $q ) {
+    if ( is_admin() || ! $q->is_main_query() ) {
+        return;
+    }
+
+    if ( ! function_exists( 'pll_current_language' ) || ! function_exists( 'wc_get_page_id' ) ) {
+        return;
+    }
+
+    // WooCommerce converts the shop page query to post_type=product but
+    // Polylang leaves 'pagename' set. WordPress resolves pagename to a page ID
+    // inside get_posts() (AFTER pre_get_posts) which adds "ID = <page>"
+    // to the SQL — returning 0 products. When WooCommerce has already set
+    // post_type to 'product' and pagename is still present, clear it.
+    if ( 'product' === $q->get( 'post_type' ) && $q->get( 'pagename' ) ) {
+        $q->set( 'pagename', '' );
+        $q->set( 'name', '' );
+        $q->set( 'page_id', 0 );
+        $q->set( 'p', 0 );
+        $q->is_page              = false;
+        $q->is_singular          = false;
+        $q->is_post_type_archive = true;
+        $q->is_archive           = true;
+    }
+}
+
+/**
  * WooCommerce Quote-Based Model Configuration
  * Hide Add to Cart buttons and customize availability messaging
  */
