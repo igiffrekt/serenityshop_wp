@@ -48,12 +48,12 @@ Plans:
   3. User can see product options and surcharges clearly displayed (egyedi festés felár, lámpa opciók, kulcstartó módosítás)
   4. User browsing on mobile sees optimized product gallery (not tiny desktop thumbnails)
   5. Admin can toggle product availability on/off and unavailable products display "Currently unavailable" to users
-**Plans**: TBD
+**Plans**: 3 plans
 
 Plans:
-- [ ] 02-01: TBD during planning
-- [ ] 02-02: TBD during planning
-- [ ] 02-03: TBD during planning
+- [ ] 02-01-PLAN.md — Install Polylang for WooCommerce addon, configure WooCommerce quote-based model, install Product Add-ons plugin
+- [ ] 02-02-PLAN.md — Create all 6 Hungarian products with prices, descriptions, and product add-ons (options/surcharges)
+- [ ] 02-03-PLAN.md — Translate products to English, build Elementor Single Product template, mobile gallery CSS, Phase 2 verification
 
 ### Phase 3: Quote Request System
 **Goal**: Users can submit quote requests with pet photos, and admin receives structured notifications
