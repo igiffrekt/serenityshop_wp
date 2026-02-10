@@ -188,13 +188,19 @@ add_shortcode( 'serenity_lang_switcher', 'serenity_language_switcher_shortcode' 
  * Hide Add to Cart buttons and customize availability messaging
  */
 
-// Hide Add to Cart on single product pages (quote-based model)
-add_action('woocommerce_single_product_summary', 'serenity_hide_add_to_cart', 1);
-function serenity_hide_add_to_cart() {
-    remove_action('woocommerce_single_product_summary', 'woocommerce_template_single_add_to_cart', 30);
+// Hide Add to Cart button via CSS (keeps the form so Product Add-Ons fields render)
+add_action('wp_head', 'serenity_hide_add_to_cart_css');
+function serenity_hide_add_to_cart_css() {
+    if (is_product()) {
+        echo '<style>
+            .single_add_to_cart_button,
+            .woocommerce-variation-add-to-cart .button,
+            .quantity { display: none !important; }
+        </style>';
+    }
 }
 
-// Also hide Add to Cart on shop/archive pages
+// Hide Add to Cart on shop/archive pages
 add_filter('woocommerce_loop_add_to_cart_link', '__return_empty_string');
 
 // Custom "Currently unavailable" message for out-of-stock products
@@ -215,6 +221,3 @@ function serenity_register_polylang_strings() {
         pll_register_string('quote-cta-text-hu', 'Ajanlatkeres', 'Serenity Theme');
     }
 }
-
-// Hide "Add to cart" text from WooCommerce messages
-add_filter('woocommerce_product_single_add_to_cart_text', '__return_empty_string');
