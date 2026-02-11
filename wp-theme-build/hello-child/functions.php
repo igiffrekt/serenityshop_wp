@@ -48,6 +48,40 @@ function serenity_enqueue_styles() {
         array( 'serenity-base' ),
         SERENITY_CHILD_VERSION
     );
+
+    // Animations & transitions
+    wp_enqueue_style(
+        'serenity-animations',
+        SERENITY_CHILD_URI . '/assets/css/serenity-animations.css',
+        array( 'serenity-base' ),
+        SERENITY_CHILD_VERSION
+    );
+
+    // Animation JS (scroll observer, sticky header, marquee, mobile menu)
+    wp_enqueue_script(
+        'serenity-animations',
+        SERENITY_CHILD_URI . '/assets/js/serenity-animations.js',
+        array(),
+        SERENITY_CHILD_VERSION,
+        true
+    );
+
+    // Header & footer styles
+    wp_enqueue_style(
+        'serenity-header-footer',
+        SERENITY_CHILD_URI . '/assets/css/serenity-header-footer.css',
+        array( 'serenity-base' ),
+        SERENITY_CHILD_VERSION
+    );
+
+    // Header JavaScript (sticky + mobile menu)
+    wp_enqueue_script(
+        'serenity-header',
+        SERENITY_CHILD_URI . '/assets/js/serenity-header.js',
+        array(),
+        SERENITY_CHILD_VERSION,
+        true
+    );
 }
 add_action( 'wp_enqueue_scripts', 'serenity_enqueue_styles' );
 
@@ -132,6 +166,12 @@ function serenity_theme_setup() {
         'width'       => 350,
         'flex-height' => true,
         'flex-width'  => true,
+    ) );
+
+    // Navigation menus
+    register_nav_menus( array(
+        'primary' => __( 'Primary Navigation', 'serenity-child' ),
+        'footer'  => __( 'Footer Navigation', 'serenity-child' ),
     ) );
 }
 add_action( 'after_setup_theme', 'serenity_theme_setup' );
@@ -644,4 +684,95 @@ function serenity_add_sitemap_hreflang( $url, $type, $object ) {
     }
 
     return $url;
+}
+
+/**
+ * =========================================================================
+ * Custom Header & Footer — Override Hello Elementor
+ * =========================================================================
+ *
+ * Hello Elementor checks for Elementor header/footer templates.
+ * We hook into 'get_header' and 'get_footer' to load our custom PHP
+ * templates while keeping Elementor page content intact.
+ */
+
+/**
+ * Override Hello Elementor header with custom PHP template.
+ *
+ * Uses the 'get_header' action to load our template and set a global flag
+ * so Hello Elementor's header.php knows we've handled it.
+ */
+add_action( 'get_header', 'serenity_override_header' );
+function serenity_override_header( $name ) {
+    $template = SERENITY_CHILD_DIR . '/templates/header.php';
+    if ( file_exists( $template ) ) {
+        require $template;
+        // Remove Hello Elementor's default header output
+        remove_all_actions( 'hfe_header' );
+        remove_all_actions( 'hello_elementor_header' );
+    }
+}
+
+/**
+ * Override Hello Elementor footer with custom PHP template.
+ */
+add_action( 'get_footer', 'serenity_override_footer' );
+function serenity_override_footer( $name ) {
+    $template = SERENITY_CHILD_DIR . '/templates/footer.php';
+    if ( file_exists( $template ) ) {
+        require $template;
+        // Remove Hello Elementor's default footer output
+        remove_all_actions( 'hfe_footer' );
+        remove_all_actions( 'hello_elementor_footer' );
+    }
+}
+
+/**
+ * Disable Hello Elementor's built-in header/footer location support
+ * so it doesn't conflict with our custom templates.
+ */
+add_filter( 'hello_elementor_header_footer_experiment', '__return_false' );
+
+/**
+ * Add skip-to-content target ID to the main content area.
+ * Hello Elementor wraps content in .site-main; we ensure it has an ID.
+ */
+add_filter( 'hello_elementor_content_width', function ( $width ) {
+    return $width; // Keep default width, just ensure filter exists
+} );
+
+/**
+ * Register footer Polylang strings for bilingual support.
+ */
+add_action( 'init', 'serenity_register_header_footer_strings' );
+function serenity_register_header_footer_strings() {
+    if ( ! function_exists( 'pll_register_string' ) ) {
+        return;
+    }
+
+    // Header
+    pll_register_string( 'skip-to-content', 'Skip to content', 'Serenity Header/Footer' );
+    pll_register_string( 'primary-navigation', 'Primary navigation', 'Serenity Header/Footer' );
+    pll_register_string( 'open-menu', 'Open menu', 'Serenity Header/Footer' );
+    pll_register_string( 'close-menu', 'Close menu', 'Serenity Header/Footer' );
+    pll_register_string( 'shopping-cart', 'Shopping cart', 'Serenity Header/Footer' );
+
+    // Footer
+    pll_register_string( 'footer-tagline', 'Unique 3D printed pet memorials', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-store', 'Store', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-home', 'Home', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-shop', 'Shop', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-all-products', 'All Products', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-newsletter', 'Newsletter', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-newsletter-offer', '-10% off your first order', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-email-placeholder', 'Your email address', 'Serenity Header/Footer' );
+    pll_register_string( 'footer-copyright', '&copy; %s Serenity Memorials. All rights reserved.', 'Serenity Header/Footer' );
+}
+
+/**
+ * Add 'content' ID to the main content wrapper for skip-link target.
+ */
+add_action( 'hello_elementor_content_before', 'serenity_content_anchor' );
+function serenity_content_anchor() {
+    echo '<div id="content"></div>';
 }

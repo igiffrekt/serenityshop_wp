@@ -1,7 +1,8 @@
 /* ==========================================================================
    Serenity Design System
    Based on Agntix "Modern Shop" aesthetic
-   Colors: #F4F0EA (warm beige), #FFFFFF (white), #141414 (charcoal)
+   Colors: #4d3d30 (primary brown), #C1ED00 (lime accent), #F4F0EA (beige),
+           #141414 (charcoal), #FFFFFF (white)
    Font: Inter (loaded via Google Fonts with font-display:swap by Elementor)
 
    Performance: Inter font uses font-display:swap to prevent FOIT (Flash of
@@ -10,13 +11,20 @@
 
 :root {
     /* === Color Palette === */
+    --serenity-primary: #4d3d30;
+    --serenity-primary-hover: #3a2e23;
+    --serenity-accent: #C1ED00;
+    --serenity-accent-hover: #A0FF27;
     --serenity-beige: #F4F0EA;
     --serenity-white: #FFFFFF;
     --serenity-charcoal: #141414;
-    --serenity-dark-gray: #2E2D2D;
-    --serenity-mid-gray: #6B6B6B;
-    --serenity-light-gray: #E8E4DE;
-    --serenity-border: #D9D5CF;
+    --serenity-dark-gray: #2e2d2d;
+    --serenity-mid-gray: #636368;
+    --serenity-light-gray: #F3F3F6;
+    --serenity-border: #F3F3F6;
+    --serenity-hover-bg: #F8F8FB;
+    --serenity-error: #c0392b;
+    --serenity-error-bg: #fdf2f2;
 
     /* === Typography === */
     --serenity-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -27,8 +35,15 @@
     --serenity-font-size-lg: 1.25rem;    /* 20px */
     --serenity-font-size-xl: 1.5rem;     /* 24px */
     --serenity-font-size-2xl: 2rem;      /* 32px */
-    --serenity-font-size-3xl: 2.625rem;  /* 42px */
-    --serenity-font-size-4xl: 3.5rem;    /* 56px */
+    --serenity-font-size-3xl: 2.25rem;   /* 36px */
+    --serenity-font-size-4xl: 2.625rem;  /* 42px */
+    --serenity-font-size-5xl: 3.5rem;    /* 56px */
+
+    /* === Font Weights === */
+    --serenity-weight-normal: 400;
+    --serenity-weight-medium: 500;
+    --serenity-weight-semibold: 600;
+    --serenity-weight-bold: 700;
 
     /* === Spacing (8px base grid) === */
     --serenity-space-xs: 0.5rem;    /* 8px */
@@ -39,25 +54,39 @@
     --serenity-space-2xl: 4rem;     /* 64px */
     --serenity-space-3xl: 6rem;     /* 96px */
     --serenity-space-4xl: 8rem;     /* 128px */
+    --serenity-space-gap: 2em;      /* Column gap */
+    --serenity-space-item-gap: 1.25em; /* Item gap */
 
     /* === Borders & Radius === */
     --serenity-radius-sm: 4px;
     --serenity-radius-md: 8px;
     --serenity-radius-lg: 12px;
+    --serenity-radius-xl: 16px;
+    --serenity-radius-pill: 9999px;
     --serenity-radius-full: 9999px;
+
+    /* === Shadows === */
+    --serenity-shadow-sm: 0 2px 8px rgba(20, 20, 20, 0.04);
+    --serenity-shadow-md: 0 4px 20px rgba(20, 20, 20, 0.08);
+    --serenity-shadow-lg: 0 8px 32px rgba(20, 20, 20, 0.12);
 
     /* === Transitions === */
     --serenity-transition: 0.3s ease;
+    --serenity-transition-fast: 0.15s ease;
 
     /* === Container === */
     --serenity-container-max: 1200px;
-    --serenity-container-padding: 1.5rem;
+    --serenity-container-padding: 2.5rem; /* 40px desktop */
 }
 
-/* === Base Typography === */
+/* ==========================================================================
+   Base Typography
+   ========================================================================== */
+
 body {
     font-family: var(--serenity-font-primary);
     font-size: var(--serenity-font-size-base);
+    font-weight: var(--serenity-weight-normal);
     line-height: 1.6;
     color: var(--serenity-charcoal);
     background-color: var(--serenity-white);
@@ -67,16 +96,16 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--serenity-font-primary);
-    font-weight: 600;
+    font-weight: var(--serenity-weight-semibold);
     line-height: 1.2;
     color: var(--serenity-charcoal);
     margin-top: 0;
 }
 
-h1 { font-size: var(--serenity-font-size-3xl); }
-h2 { font-size: var(--serenity-font-size-2xl); }
-h3 { font-size: var(--serenity-font-size-xl); }
-h4 { font-size: var(--serenity-font-size-lg); }
+h1 { font-size: var(--serenity-font-size-4xl); } /* 42px */
+h2 { font-size: var(--serenity-font-size-3xl); } /* 36px */
+h3 { font-size: var(--serenity-font-size-xl); }  /* 24px */
+h4 { font-size: var(--serenity-font-size-lg); }  /* 20px */
 
 p {
     color: var(--serenity-dark-gray);
@@ -84,22 +113,34 @@ p {
 }
 
 a {
-    color: var(--serenity-charcoal);
+    color: var(--serenity-primary);
     text-decoration: none;
     transition: color var(--serenity-transition);
 }
 
 a:hover {
+    color: var(--serenity-primary-hover);
+}
+
+/* === Label / Small Uppercase Text === */
+.serenity-label {
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--serenity-mid-gray);
 }
 
-/* === Language Switcher === */
+/* ==========================================================================
+   Language Switcher
+   ========================================================================== */
+
 .serenity-lang-switcher {
     display: flex;
     align-items: center;
     gap: 0.4rem;
     font-size: var(--serenity-font-size-sm);
-    font-weight: 600;
+    font-weight: var(--serenity-weight-semibold);
     text-transform: uppercase;
     letter-spacing: 0.05em;
 }
@@ -112,58 +153,102 @@ a:hover {
 }
 
 .serenity-lang-switcher .lang-item:hover {
-    color: var(--serenity-charcoal);
+    color: var(--serenity-primary);
 }
 
 .serenity-lang-switcher .lang-active {
-    color: var(--serenity-charcoal);
-    font-weight: 700;
+    color: var(--serenity-primary);
+    font-weight: var(--serenity-weight-bold);
 }
 
 .serenity-lang-switcher .lang-sep {
     color: var(--serenity-border);
-    font-weight: 400;
+    font-weight: var(--serenity-weight-normal);
 }
 
-/* === Button Base Styles === */
+/* ==========================================================================
+   Button Base Styles
+   ========================================================================== */
+
 .serenity-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     padding: 0.875rem 2rem;
     font-family: var(--serenity-font-primary);
     font-size: var(--serenity-font-size-sm);
-    font-weight: 600;
+    font-weight: var(--serenity-weight-semibold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
     text-decoration: none;
     border: none;
+    border-radius: var(--serenity-radius-pill);
     cursor: pointer;
     transition: all var(--serenity-transition);
 }
 
+/* Primary: Brown background, white text */
 .serenity-btn-primary {
-    background-color: var(--serenity-charcoal);
+    background-color: var(--serenity-primary);
     color: var(--serenity-white);
 }
 
 .serenity-btn-primary:hover {
-    background-color: var(--serenity-dark-gray);
+    background-color: var(--serenity-primary-hover);
     color: var(--serenity-white);
 }
 
-.serenity-btn-outline {
-    background-color: transparent;
+/* Accent: Lime green background, dark text */
+.serenity-btn-accent {
+    background-color: var(--serenity-accent);
     color: var(--serenity-charcoal);
-    border: 1.5px solid var(--serenity-charcoal);
 }
 
-.serenity-btn-outline:hover {
+.serenity-btn-accent:hover {
+    background-color: var(--serenity-accent-hover);
+    color: var(--serenity-charcoal);
+}
+
+/* Dark: Charcoal background, white text */
+.serenity-btn-dark {
     background-color: var(--serenity-charcoal);
     color: var(--serenity-white);
 }
 
-/* === Section Spacing (generous whitespace like Agntix) === */
+.serenity-btn-dark:hover {
+    background-color: var(--serenity-dark-gray);
+    color: var(--serenity-white);
+}
+
+/* Outline: Transparent with border */
+.serenity-btn-outline {
+    background-color: transparent;
+    color: var(--serenity-primary);
+    border: 1.5px solid var(--serenity-primary);
+}
+
+.serenity-btn-outline:hover {
+    background-color: var(--serenity-primary);
+    color: var(--serenity-white);
+}
+
+/* Small button variant */
+.serenity-btn-sm {
+    padding: 0.625rem 1.5rem;
+    font-size: var(--serenity-font-size-xs);
+}
+
+/* Large button variant */
+.serenity-btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: var(--serenity-font-size-base);
+}
+
+/* ==========================================================================
+   Section Spacing (generous whitespace like Agntix)
+   ========================================================================== */
+
 .serenity-section {
     padding: var(--serenity-space-3xl) 0;
 }
@@ -177,46 +262,33 @@ a:hover {
     color: var(--serenity-white);
 }
 
-/* === Card Base (for product display in Phase 2) === */
+.serenity-section-dark h1,
+.serenity-section-dark h2,
+.serenity-section-dark h3,
+.serenity-section-dark h4,
+.serenity-section-dark p {
+    color: var(--serenity-white);
+}
+
+/* ==========================================================================
+   Card Base
+   ========================================================================== */
+
 .serenity-card {
     background-color: var(--serenity-white);
-    border: 1px solid var(--serenity-light-gray);
-    transition: box-shadow var(--serenity-transition);
+    border: 1px solid var(--serenity-border);
+    border-radius: var(--serenity-radius-md);
+    transition: box-shadow var(--serenity-transition), transform var(--serenity-transition);
 }
 
 .serenity-card:hover {
-    box-shadow: 0 4px 20px rgba(20, 20, 20, 0.08);
+    box-shadow: var(--serenity-shadow-md);
 }
 
-/* === Responsive Breakpoints === */
-@media (max-width: 1200px) {
-    :root {
-        --serenity-container-padding: 1.25rem;
-    }
-}
+/* ==========================================================================
+   Product Gallery -- Mobile Optimization
+   ========================================================================== */
 
-@media (max-width: 767px) {
-    :root {
-        --serenity-space-3xl: 4rem;
-        --serenity-space-4xl: 5rem;
-    }
-
-    h1 { font-size: var(--serenity-font-size-2xl); }
-    h2 { font-size: var(--serenity-font-size-xl); }
-    h3 { font-size: var(--serenity-font-size-lg); }
-}
-
-@media (max-width: 480px) {
-    :root {
-        --serenity-container-padding: 1rem;
-    }
-
-    h1 { font-size: var(--serenity-font-size-xl); }
-}
-
-/* ===== Product Gallery — Mobile Optimization ===== */
-
-/* Product gallery base */
 .woocommerce div.product div.images {
     margin-bottom: var(--serenity-space-lg);
 }
@@ -237,8 +309,249 @@ a:hover {
     width: 80px;
 }
 
-/* Mobile: Full-width gallery, larger thumbnails for touch */
+/* Product availability message */
+.woocommerce div.product .stock.out-of-stock {
+    color: var(--serenity-error);
+    font-weight: var(--serenity-weight-semibold);
+    font-size: 1rem;
+    padding: var(--serenity-space-xs) var(--serenity-space-sm);
+    background-color: var(--serenity-error-bg);
+    border-radius: var(--serenity-radius-sm);
+    border-left: 3px solid var(--serenity-error);
+}
+
+/* Product add-ons */
+.woocommerce div.product .product-addon {
+    margin-bottom: var(--serenity-space-sm);
+    padding: var(--serenity-space-sm);
+    background-color: var(--serenity-beige);
+    border-radius: var(--serenity-radius-md);
+}
+
+.woocommerce div.product .product-addon label {
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+}
+
+/* WooCommerce button overrides */
+.woocommerce a.button,
+.woocommerce button.button,
+.woocommerce input.button,
+.woocommerce #respond input#submit {
+    border-radius: var(--serenity-radius-pill);
+    font-family: var(--serenity-font-primary);
+    font-weight: var(--serenity-weight-semibold);
+    letter-spacing: 0.04em;
+    transition: all var(--serenity-transition);
+}
+
+.woocommerce a.button.alt,
+.woocommerce button.button.alt,
+.woocommerce input.button.alt {
+    background-color: var(--serenity-primary);
+    border-radius: var(--serenity-radius-pill);
+    transition: all var(--serenity-transition);
+}
+
+.woocommerce a.button.alt:hover,
+.woocommerce button.button.alt:hover,
+.woocommerce input.button.alt:hover {
+    background-color: var(--serenity-primary-hover);
+}
+
+/* ==========================================================================
+   Quote Request Form -- Phase 3
+   ========================================================================== */
+
+.serenity-quote-form h3 {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-lg);
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--serenity-beige);
+}
+
+.serenity-quote-form .form-row {
+    margin-bottom: var(--serenity-space-item-gap);
+}
+
+.serenity-quote-form label {
+    display: block;
+    font-weight: var(--serenity-weight-medium);
+    color: var(--serenity-charcoal);
+    margin-bottom: 0.375rem;
+    font-size: 0.9375rem;
+}
+
+.serenity-quote-form input[type="text"],
+.serenity-quote-form input[type="email"],
+.serenity-quote-form input[type="tel"],
+.serenity-quote-form select,
+.serenity-quote-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--serenity-border);
+    border-radius: var(--serenity-radius-md);
+    font-family: var(--serenity-font-primary);
+    font-size: 0.9375rem;
+    background-color: var(--serenity-white);
+    transition: border-color var(--serenity-transition-fast), box-shadow var(--serenity-transition-fast);
+}
+
+.serenity-quote-form input:focus,
+.serenity-quote-form select:focus,
+.serenity-quote-form textarea:focus {
+    outline: none;
+    border-color: var(--serenity-primary);
+    box-shadow: 0 0 0 2px rgba(77, 61, 48, 0.15);
+}
+
+.serenity-quote-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.serenity-quote-form .wpcf7-list-item {
+    display: block;
+    margin: 0.5rem 0;
+}
+
+.serenity-quote-form .wpcf7-list-item label {
+    font-weight: var(--serenity-weight-normal);
+    display: inline;
+    cursor: pointer;
+}
+
+.serenity-quote-form input[type="file"] {
+    padding: 0.75rem;
+    border: 2px dashed var(--serenity-border);
+    border-radius: var(--serenity-radius-md);
+    width: 100%;
+    background-color: var(--serenity-hover-bg);
+    cursor: pointer;
+    transition: border-color var(--serenity-transition);
+}
+
+.serenity-quote-form input[type="file"]:hover {
+    border-color: var(--serenity-primary);
+}
+
+.serenity-quote-form .form-hint {
+    font-size: var(--serenity-font-size-sm);
+    color: var(--serenity-mid-gray);
+    margin-top: 0.375rem;
+    font-style: italic;
+}
+
+.serenity-quote-form .form-submit {
+    margin-top: 2rem;
+}
+
+.serenity-quote-form input[type="submit"] {
+    background-color: var(--serenity-primary);
+    color: var(--serenity-white);
+    padding: 0.875rem 2.5rem;
+    border: none;
+    border-radius: var(--serenity-radius-pill);
+    font-family: var(--serenity-font-primary);
+    font-size: 1rem;
+    font-weight: var(--serenity-weight-semibold);
+    cursor: pointer;
+    transition: background-color var(--serenity-transition), transform var(--serenity-transition-fast);
+    width: 100%;
+}
+
+.serenity-quote-form input[type="submit"]:hover {
+    background-color: var(--serenity-primary-hover);
+}
+
+.serenity-quote-form input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+.serenity-quote-form .form-note {
+    font-size: var(--serenity-font-size-sm);
+    color: var(--serenity-mid-gray);
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* CF7 validation messages */
+.serenity-quote-form .wpcf7-not-valid-tip {
+    color: var(--serenity-error);
+    font-size: var(--serenity-font-size-sm);
+    margin-top: 0.25rem;
+}
+
+.serenity-quote-form .wpcf7-response-output {
+    padding: 1rem;
+    border-radius: var(--serenity-radius-md);
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Production Timeline -- Phase 3
+   ========================================================================== */
+
+.serenity-production-timeline {
+    margin-top: 1.5rem;
+    padding: var(--serenity-space-item-gap);
+    background-color: var(--serenity-beige);
+    border-radius: var(--serenity-radius-md);
+    border-left: 4px solid var(--serenity-primary);
+}
+
+.serenity-production-timeline h4 {
+    font-family: var(--serenity-font-primary);
+    font-size: 1rem;
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+    margin: 0 0 0.75rem 0;
+}
+
+.serenity-production-timeline ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.serenity-production-timeline li {
+    padding: 0.375rem 0;
+    font-size: 0.875rem;
+    color: var(--serenity-dark-gray);
+}
+
+.serenity-production-timeline .timeline-note {
+    color: var(--serenity-mid-gray);
+    font-size: var(--serenity-font-size-sm);
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+/* Tablet */
+@media (max-width: 1200px) {
+    :root {
+        --serenity-container-padding: 1.25rem; /* 20px tablet */
+    }
+}
+
 @media (max-width: 767px) {
+    :root {
+        --serenity-space-3xl: 4rem;
+        --serenity-space-4xl: 5rem;
+    }
+
+    h1 { font-size: var(--serenity-font-size-2xl); }
+    h2 { font-size: var(--serenity-font-size-xl); }
+    h3 { font-size: var(--serenity-font-size-lg); }
+
+    /* Product gallery mobile */
     .woocommerce div.product div.images {
         width: 100% !important;
         float: none !important;
@@ -259,52 +572,17 @@ a:hover {
         min-width: 44px;
     }
 
-    /* Product title sizing for mobile */
     .woocommerce div.product .product_title {
         font-size: 1.5rem;
         line-height: 1.3;
     }
 
-    /* Product price sizing for mobile */
     .woocommerce div.product p.price {
         font-size: 1.25rem;
-        font-weight: 700;
+        font-weight: var(--serenity-weight-bold);
     }
-}
 
-/* Tablet */
-@media (min-width: 768px) and (max-width: 1199px) {
-    .woocommerce div.product div.images .flex-control-thumbs li {
-        width: 70px;
-    }
-}
-
-/* Product availability message styling */
-.woocommerce div.product .stock.out-of-stock {
-    color: #c0392b;
-    font-weight: 600;
-    font-size: 1rem;
-    padding: var(--serenity-space-xs) var(--serenity-space-sm);
-    background-color: #fdf2f2;
-    border-radius: var(--serenity-radius-sm);
-    border-left: 3px solid #c0392b;
-}
-
-/* Product add-ons styling */
-.woocommerce div.product .product-addon {
-    margin-bottom: var(--serenity-space-sm);
-    padding: var(--serenity-space-sm);
-    background-color: var(--serenity-beige);
-    border-radius: var(--serenity-radius-md);
-}
-
-.woocommerce div.product .product-addon label {
-    font-weight: 600;
-    color: var(--serenity-charcoal);
-}
-
-/* Shop/archive page: product card grid mobile optimization */
-@media (max-width: 767px) {
+    /* Shop archive grid mobile */
     .woocommerce ul.products[class*="columns-"] {
         display: grid !important;
         grid-template-columns: repeat(2, 1fr);
@@ -319,192 +597,10 @@ a:hover {
     .woocommerce ul.products li.product a img {
         border-radius: var(--serenity-radius-md);
     }
-}
 
-/* Very small screens: single column */
-@media (max-width: 480px) {
-    .woocommerce ul.products[class*="columns-"] {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* ========================================
-   Quote Request Form — Phase 3
-   ======================================== */
-
-.serenity-quote-form h3 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: #141414;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 2px solid #F4F0EA;
-}
-
-.serenity-quote-form .form-row {
-    margin-bottom: 1.25rem;
-}
-
-.serenity-quote-form label {
-    display: block;
-    font-weight: 500;
-    color: #141414;
-    margin-bottom: 0.375rem;
-    font-size: 0.9375rem;
-}
-
-.serenity-quote-form input[type="text"],
-.serenity-quote-form input[type="email"],
-.serenity-quote-form input[type="tel"],
-.serenity-quote-form select,
-.serenity-quote-form textarea {
-    width: 100%;
-    padding: 0.75rem 1rem;
-    border: 1px solid #d4d0ca;
-    border-radius: 6px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.9375rem;
-    background-color: #fff;
-    transition: border-color 0.2s ease;
-}
-
-.serenity-quote-form input:focus,
-.serenity-quote-form select:focus,
-.serenity-quote-form textarea:focus {
-    outline: none;
-    border-color: #141414;
-    box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.1);
-}
-
-.serenity-quote-form textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-.serenity-quote-form .wpcf7-list-item {
-    display: block;
-    margin: 0.5rem 0;
-}
-
-.serenity-quote-form .wpcf7-list-item label {
-    font-weight: 400;
-    display: inline;
-    cursor: pointer;
-}
-
-.serenity-quote-form input[type="file"] {
-    padding: 0.75rem;
-    border: 2px dashed #d4d0ca;
-    border-radius: 6px;
-    width: 100%;
-    background-color: #faf9f7;
-    cursor: pointer;
-}
-
-.serenity-quote-form input[type="file"]:hover {
-    border-color: #141414;
-}
-
-.serenity-quote-form .form-hint {
-    font-size: 0.8125rem;
-    color: #666;
-    margin-top: 0.375rem;
-    font-style: italic;
-}
-
-.serenity-quote-form .form-submit {
-    margin-top: 2rem;
-}
-
-.serenity-quote-form input[type="submit"] {
-    background-color: #141414;
-    color: #F4F0EA;
-    padding: 0.875rem 2.5rem;
-    border: none;
-    border-radius: 6px;
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease, transform 0.1s ease;
-    width: 100%;
-}
-
-.serenity-quote-form input[type="submit"]:hover {
-    background-color: #333;
-}
-
-.serenity-quote-form input[type="submit"]:active {
-    transform: translateY(1px);
-}
-
-.serenity-quote-form .form-note {
-    font-size: 0.8125rem;
-    color: #888;
-    margin-top: 1rem;
-    text-align: center;
-}
-
-/* CF7 validation messages */
-.serenity-quote-form .wpcf7-not-valid-tip {
-    color: #d32f2f;
-    font-size: 0.8125rem;
-    margin-top: 0.25rem;
-}
-
-.serenity-quote-form .wpcf7-response-output {
-    padding: 1rem;
-    border-radius: 6px;
-    margin-top: 1.5rem;
-    font-size: 0.9375rem;
-}
-
-/* ========================================
-   Production Timeline — Phase 3
-   ======================================== */
-
-.serenity-production-timeline {
-    margin-top: 1.5rem;
-    padding: 1.25rem;
-    background-color: #F4F0EA;
-    border-radius: 8px;
-    border-left: 4px solid #141414;
-}
-
-.serenity-production-timeline h4 {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    font-weight: 600;
-    color: #141414;
-    margin: 0 0 0.75rem 0;
-}
-
-.serenity-production-timeline ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-.serenity-production-timeline li {
-    padding: 0.375rem 0;
-    font-size: 0.875rem;
-    color: #333;
-}
-
-.serenity-production-timeline .timeline-note {
-    color: #888;
-    font-size: 0.8125rem;
-}
-
-/* ========================================
-   Mobile Responsive — Quote Form
-   ======================================== */
-
-@media (max-width: 768px) {
+    /* Quote form mobile */
     .serenity-quote-form h3 {
-        font-size: 1.125rem;
+        font-size: var(--serenity-font-size-md);
     }
 
     .serenity-quote-form input[type="submit"] {
@@ -515,5 +611,25 @@ a:hover {
     .serenity-production-timeline {
         margin-top: 1rem;
         padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --serenity-container-padding: 1rem;
+    }
+
+    h1 { font-size: var(--serenity-font-size-xl); }
+
+    /* Very small screens: single column products */
+    .woocommerce ul.products[class*="columns-"] {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Tablet gallery thumbnails */
+@media (min-width: 768px) and (max-width: 1199px) {
+    .woocommerce div.product div.images .flex-control-thumbs li {
+        width: 70px;
     }
 }

@@ -1,100 +1,587 @@
 /* ==========================================================================
-   Elementor-Specific Overrides for Serenity Theme
-   Ensures Elementor widgets match the Agntix aesthetic
+   Serenity Theme — Elementor Widget Overrides
+   Ensures all Elementor widgets match the Agntix Modern Shop aesthetic.
+   Targets Elementor container layout (.e-con / .e-con-inner), NOT legacy
+   Section/Column widgets.
+
+   Dependencies: serenity-base.css (design tokens must be loaded first)
    ========================================================================== */
 
-/* Container defaults — use Agntix spacing */
-.elementor-element .e-con {
-    --padding-top: 0px;
-    --padding-right: 0px;
-    --padding-bottom: 0px;
-    --padding-left: 0px;
+
+/* ==========================================================================
+   1. Container Widget (.e-con)
+   ========================================================================== */
+
+.e-con {
+    --padding-inline: var(--serenity-container-padding); /* 40px desktop */
 }
 
-/* Heading widget — match Serenity typography */
+@media (max-width: 1400px) {
+    .e-con {
+        --padding-inline: 20px;
+    }
+}
+
+/* Section presets — apply as CSS classes in Elementor widget settings */
+
+.serenity-section-hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+}
+
+.serenity-section-beige {
+    background-color: var(--serenity-beige);
+}
+
+.serenity-section-dark {
+    background-color: var(--serenity-charcoal);
+    color: var(--serenity-white);
+}
+
+/* Invert heading/text color inside dark sections */
+.serenity-section-dark h1,
+.serenity-section-dark h2,
+.serenity-section-dark h3,
+.serenity-section-dark h4,
+.serenity-section-dark p {
+    color: var(--serenity-white);
+}
+
+.serenity-section-wide {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================================================
+   2. Heading Widget
+   ========================================================================== */
+
 .elementor-widget-heading .elementor-heading-title {
     font-family: var(--serenity-font-primary);
     color: var(--serenity-charcoal);
+    font-weight: var(--serenity-weight-semibold);
 }
 
-/* Button widget — Serenity style */
+/* Map each heading level to Agntix type scale */
+h1.elementor-heading-title {
+    font-size: var(--serenity-font-size-4xl); /* 42px */
+}
+
+h2.elementor-heading-title {
+    font-size: var(--serenity-font-size-3xl); /* 36px */
+}
+
+h3.elementor-heading-title {
+    font-size: var(--serenity-font-size-xl); /* 24px */
+}
+
+h4.elementor-heading-title {
+    font-size: var(--serenity-font-size-lg); /* 20px */
+}
+
+/* Section heading variant — small uppercase label */
+.serenity-section-heading .elementor-heading-title {
+    font-size: var(--serenity-font-size-sm); /* 13px */
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-mid-gray);
+}
+
+
+/* ==========================================================================
+   3. Button Widget
+   ========================================================================== */
+
 .elementor-widget-button .elementor-button {
     font-family: var(--serenity-font-primary);
-    font-weight: 600;
+    font-size: var(--serenity-font-size-sm); /* 13px */
+    font-weight: var(--serenity-weight-semibold);
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    border-radius: 0;
-    padding: 0.875rem 2rem;
+    border-radius: var(--serenity-radius-pill);
+    padding: calc(.667em + 2px) calc(1.333em + 2px);
     transition: all var(--serenity-transition);
 }
 
-/* Text editor widget */
+/* Primary — dark charcoal bg */
+.elementor-widget-button .elementor-button {
+    background-color: var(--serenity-charcoal);
+    color: var(--serenity-white);
+}
+
+.elementor-widget-button .elementor-button:hover {
+    background-color: var(--serenity-dark-gray);
+    color: var(--serenity-white);
+}
+
+/* Secondary / Outline variant — add class "serenity-btn-outline" to widget */
+.serenity-btn-outline .elementor-button {
+    background-color: transparent;
+    color: var(--serenity-charcoal);
+    border: 1.5px solid var(--serenity-charcoal);
+}
+
+.serenity-btn-outline .elementor-button:hover {
+    background-color: var(--serenity-charcoal);
+    color: var(--serenity-white);
+}
+
+/* Accent variant — add class "serenity-btn-accent" to widget */
+.serenity-btn-accent .elementor-button {
+    background-color: var(--serenity-accent);
+    color: var(--serenity-charcoal);
+}
+
+.serenity-btn-accent .elementor-button:hover {
+    background-color: var(--serenity-accent-hover);
+    color: var(--serenity-charcoal);
+}
+
+
+/* ==========================================================================
+   4. Text Editor Widget
+   ========================================================================== */
+
 .elementor-widget-text-editor {
     font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-base); /* 16px */
     color: var(--serenity-dark-gray);
     line-height: 1.6;
 }
 
-/* Image widget — clean, no extra borders */
+.elementor-widget-text-editor a {
+    text-decoration: none;
+    transition: text-decoration var(--serenity-transition-fast);
+}
+
+.elementor-widget-text-editor a:hover {
+    text-decoration: underline;
+}
+
+
+/* ==========================================================================
+   5. Image Widget
+   ========================================================================== */
+
 .elementor-widget-image img {
     max-width: 100%;
     height: auto;
 }
 
-/* Navigation widget — clean horizontal nav */
-.elementor-nav-menu--main .elementor-nav-menu a {
-    font-family: var(--serenity-font-primary);
-    font-size: var(--serenity-font-size-sm);
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--serenity-charcoal);
+/* Optional rounded variant */
+.serenity-img-rounded .elementor-widget-image img {
+    border-radius: var(--serenity-radius-lg);
 }
 
-.elementor-nav-menu--main .elementor-nav-menu a:hover {
+/* Hover-zoom — parent must have overflow:hidden */
+.serenity-img-zoom {
+    overflow: hidden;
+}
+
+.serenity-img-zoom .elementor-widget-image img {
+    transition: transform var(--serenity-transition);
+}
+
+.serenity-img-zoom .elementor-widget-image img:hover {
+    transform: scale(1.05);
+}
+
+
+/* ==========================================================================
+   6. Nav Menu Widget
+   ========================================================================== */
+
+.elementor-widget-nav-menu .elementor-nav-menu a {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-sm); /* 13px */
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--serenity-charcoal);
+    transition: color var(--serenity-transition);
+}
+
+.elementor-widget-nav-menu .elementor-nav-menu a:hover {
     color: var(--serenity-mid-gray);
 }
 
-/* Mobile menu offcanvas */
+/* Active menu item */
+.elementor-widget-nav-menu .elementor-nav-menu .current-menu-item > a {
+    border-bottom: 2px solid var(--serenity-charcoal);
+}
+
+/* Dropdown sub-menu */
+.elementor-widget-nav-menu .elementor-nav-menu .sub-menu {
+    background-color: var(--serenity-white);
+    border: 1px solid var(--serenity-border);
+    box-shadow: var(--serenity-shadow-md);
+    border-radius: var(--serenity-radius-md);
+}
+
+.elementor-widget-nav-menu .elementor-nav-menu .sub-menu a {
+    text-transform: none;
+    font-weight: var(--serenity-weight-normal);
+    font-size: var(--serenity-font-size-base);
+}
+
+/* Mobile hamburger toggle — show at 1024px */
 @media (max-width: 1024px) {
-    .elementor-menu-toggle {
+    .elementor-widget-nav-menu .elementor-menu-toggle {
         color: var(--serenity-charcoal);
     }
 }
 
-/* WooCommerce product cards in Elementor */
+
+/* ==========================================================================
+   7. Icon List Widget (footer links)
+   ========================================================================== */
+
+.elementor-widget-icon-list .elementor-icon-list-items {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.elementor-widget-icon-list .elementor-icon-list-item {
+    margin-bottom: 0.75em;
+}
+
+.elementor-widget-icon-list .elementor-icon-list-text {
+    color: #6B6B6B;
+    transition: color var(--serenity-transition);
+}
+
+/* On dark backgrounds the hover goes white */
+.serenity-section-dark .elementor-widget-icon-list .elementor-icon-list-text {
+    color: #6B6B6B;
+}
+
+.serenity-section-dark .elementor-widget-icon-list a:hover .elementor-icon-list-text {
+    color: var(--serenity-white);
+}
+
+
+/* ==========================================================================
+   8. Form Widget (newsletter / contact)
+   ========================================================================== */
+
+.elementor-widget-form .elementor-field-textual {
+    border: 1px solid #d4d0ca;
+    border-radius: var(--serenity-radius-pill);
+    padding: 0.75rem 1.5rem;
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-base);
+    transition: border-color var(--serenity-transition-fast),
+                box-shadow var(--serenity-transition-fast);
+}
+
+.elementor-widget-form .elementor-field-textual:focus {
+    outline: none;
+    border-color: var(--serenity-charcoal);
+    box-shadow: 0 0 0 2px rgba(20, 20, 20, 0.08);
+}
+
+/* Submit button inherits accent button style */
+.elementor-widget-form .elementor-button[type="submit"] {
+    background-color: var(--serenity-accent);
+    color: var(--serenity-charcoal);
+    border-radius: var(--serenity-radius-pill);
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: calc(.667em + 2px) calc(1.333em + 2px);
+    transition: background-color var(--serenity-transition);
+}
+
+.elementor-widget-form .elementor-button[type="submit"]:hover {
+    background-color: var(--serenity-accent-hover);
+}
+
+
+/* ==========================================================================
+   9. WooCommerce Products Widget (shop archive grid)
+   ========================================================================== */
+
+.elementor-widget-woocommerce-products .products {
+    gap: var(--serenity-space-item-gap); /* 1.25em */
+}
+
 .elementor-widget-woocommerce-products .products .product {
+    border: none;
     background-color: var(--serenity-white);
-    border: 1px solid var(--serenity-light-gray);
     transition: box-shadow var(--serenity-transition);
 }
 
 .elementor-widget-woocommerce-products .products .product:hover {
-    box-shadow: 0 4px 20px rgba(20, 20, 20, 0.08);
+    box-shadow: var(--serenity-shadow-md);
 }
 
-/* ===== Elementor Product Page Overrides ===== */
+/* Product image — preserve ratio, hover scale */
+.elementor-widget-woocommerce-products .products .product .attachment-woocommerce_thumbnail {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    transition: transform var(--serenity-transition);
+}
 
-/* Hide any residual Add to Cart elements in Elementor */
+.elementor-widget-woocommerce-products .products .product:hover .attachment-woocommerce_thumbnail {
+    transform: scale(1.03);
+}
+
+/* Keep image overflow hidden for the scale effect */
+.elementor-widget-woocommerce-products .products .product a {
+    overflow: hidden;
+    display: block;
+}
+
+/* Product title */
+.elementor-widget-woocommerce-products .products .product .woocommerce-loop-product__title {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-base); /* 16px */
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+}
+
+/* Product price */
+.elementor-widget-woocommerce-products .products .product .price {
+    font-size: 14px;
+    color: var(--serenity-mid-gray);
+}
+
+/* Sale / Hot / Trending badge */
+.elementor-widget-woocommerce-products .products .product .onsale,
+.elementor-widget-woocommerce-products .products .product .serenity-badge {
+    font-size: var(--serenity-font-size-xs);
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    background-color: var(--serenity-accent);
+    color: var(--serenity-charcoal);
+    border-radius: var(--serenity-radius-pill);
+    padding: 0.25em 0.75em;
+}
+
+
+/* ==========================================================================
+   10. WooCommerce Product Page (single product)
+   ========================================================================== */
+
+/* Gallery images — rounded corners */
+.elementor-widget-woocommerce-product-images img {
+    border-radius: var(--serenity-radius-md);
+}
+
+/* Gallery thumbnail row */
+.elementor-widget-woocommerce-product-images .flex-control-thumbs {
+    display: flex;
+    gap: var(--serenity-space-xs);
+    margin-top: var(--serenity-space-xs);
+}
+
+/* Summary — clean typography */
+.elementor-widget-woocommerce-product-title .product_title {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-3xl);
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+}
+
+.elementor-widget-woocommerce-product-price .price {
+    font-size: var(--serenity-font-size-lg);
+    color: var(--serenity-mid-gray);
+}
+
+/* Hide Add to Cart — quote-based model, no direct purchasing */
 .elementor-widget-woocommerce-product-add-to-cart {
-    display: none !important;
+    display: none !important; /* !important required to override Elementor inline styles */
 }
 
-/* Product page container max-width */
-.elementor-location-single .elementor-section {
-    max-width: 1200px;
-    margin: 0 auto;
+/* Related products — 4 columns */
+.elementor-widget-woocommerce-product-related .products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--serenity-space-item-gap);
 }
 
-/* Quote CTA button styling */
+
+/* ==========================================================================
+   11. Social Icons Widget
+   ========================================================================== */
+
+.elementor-widget-social-icons .elementor-social-icon {
+    background: none;
+    color: #6B6B6B;
+    font-size: 20px;
+    transition: color var(--serenity-transition);
+}
+
+.elementor-widget-social-icons .elementor-social-icon:hover {
+    color: var(--serenity-charcoal);
+}
+
+/* On dark sections, hover to white */
+.serenity-section-dark .elementor-widget-social-icons .elementor-social-icon {
+    color: #6B6B6B;
+}
+
+.serenity-section-dark .elementor-widget-social-icons .elementor-social-icon:hover {
+    color: var(--serenity-white);
+}
+
+
+/* ==========================================================================
+   12. Responsive Overrides
+   ========================================================================== */
+
+/* --- Laptop (max-width: 1400px) --- */
+@media (max-width: 1400px) {
+    /* Container padding already handled above */
+}
+
+/* --- Small desktop (max-width: 1200px) --- */
+@media (max-width: 1200px) {
+    .elementor-widget-woocommerce-product-related .products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* --- Tablet (max-width: 1024px) --- */
+@media (max-width: 1024px) {
+    .serenity-section-hero {
+        min-height: 60vh;
+    }
+
+    .elementor-widget-woocommerce-product-related .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* --- Mobile (max-width: 767px) --- */
+@media (max-width: 767px) {
+    /* Scale headings down for mobile */
+    h1.elementor-heading-title {
+        font-size: var(--serenity-font-size-2xl); /* 32px */
+    }
+
+    h2.elementor-heading-title {
+        font-size: var(--serenity-font-size-xl); /* 24px */
+    }
+
+    h3.elementor-heading-title {
+        font-size: var(--serenity-font-size-lg); /* 20px */
+    }
+
+    .serenity-section-hero {
+        min-height: 50vh;
+    }
+
+    /* Stack related products on mobile */
+    .elementor-widget-woocommerce-product-related .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    /* Full-width form inputs */
+    .elementor-widget-form .elementor-field-textual {
+        padding: 0.625rem 1.25rem;
+    }
+}
+
+/* --- Small mobile (max-width: 480px) --- */
+@media (max-width: 480px) {
+    h1.elementor-heading-title {
+        font-size: var(--serenity-font-size-xl); /* 24px */
+    }
+
+    .elementor-widget-woocommerce-product-related .products {
+        grid-template-columns: 1fr;
+    }
+
+    .elementor-widget-button .elementor-button {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+
+/* ==========================================================================
+   13. Helper Classes (apply via Elementor widget CSS Classes field)
+   ========================================================================== */
+
+.serenity-text-center {
+    text-align: center;
+}
+
+.serenity-text-uppercase {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.serenity-text-small {
+    font-size: var(--serenity-font-size-sm);
+}
+
+.serenity-gap-sm {
+    gap: 0.5rem;
+}
+
+.serenity-gap-md {
+    gap: 1.25rem;
+}
+
+.serenity-gap-lg {
+    gap: 2rem;
+}
+
+.serenity-hide-mobile {
+    /* visible by default */
+}
+
+@media (max-width: 767px) {
+    .serenity-hide-mobile {
+        display: none;
+    }
+}
+
+.serenity-show-mobile {
+    display: none;
+}
+
+@media (max-width: 767px) {
+    .serenity-show-mobile {
+        display: block;
+    }
+}
+
+
+/* ==========================================================================
+   14. Editor Compatibility
+   Prevent visual drift between Elementor editor and frontend.
+   ========================================================================== */
+
+/* Keep button styling consistent inside the editor preview */
+.elementor-editor-active .elementor-widget-button .elementor-button {
+    border-radius: var(--serenity-radius-pill);
+}
+
+/* Ensure heading sizes render correctly in editor */
+.elementor-editor-active .elementor-widget-heading .elementor-heading-title {
+    font-family: var(--serenity-font-primary);
+}
+
+/* Quote CTA button — used on single-product pages */
 .serenity-quote-cta .elementor-button {
-    background-color: var(--serenity-charcoal) !important;
-    color: var(--serenity-white) !important;
-    border-radius: var(--serenity-radius-md) !important;
-    padding: var(--serenity-space-sm) var(--serenity-space-lg) !important;
-    font-weight: 600 !important;
-    font-size: 1rem !important;
-    min-height: 44px;
+    background-color: var(--serenity-charcoal) !important; /* Override Elementor inline bg */
+    color: var(--serenity-white) !important; /* Override Elementor inline color */
+    border-radius: var(--serenity-radius-pill) !important; /* Override Elementor inline radius */
+    padding: var(--serenity-space-sm) var(--serenity-space-lg) !important; /* Override Elementor inline padding */
+    font-weight: var(--serenity-weight-semibold);
+    font-size: var(--serenity-font-size-base);
+    min-height: 44px; /* WCAG touch target */
     min-width: 44px;
 }
 
