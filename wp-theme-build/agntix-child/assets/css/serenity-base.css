@@ -1,0 +1,425 @@
+/* ==========================================================================
+   Serenity Design Tokens & Component Styles
+   For use with Agntix parent theme — base typography/layout handled by Agntix.
+   Keeps: color variables, buttons, language switcher, quote form, production
+   timeline, and WooCommerce-specific overrides for quote-based model.
+   ========================================================================== */
+
+:root {
+    /* === Color Palette === */
+    --serenity-primary: #4d3d30;
+    --serenity-primary-hover: #3a2e23;
+    --serenity-accent: #C1ED00;
+    --serenity-accent-hover: #A0FF27;
+    --serenity-beige: #F4F0EA;
+    --serenity-white: #FFFFFF;
+    --serenity-charcoal: #141414;
+    --serenity-dark-gray: #2e2d2d;
+    --serenity-mid-gray: #636368;
+    --serenity-light-gray: #F3F3F6;
+    --serenity-border: #F3F3F6;
+    --serenity-hover-bg: #F8F8FB;
+    --serenity-error: #c0392b;
+    --serenity-error-bg: #fdf2f2;
+
+    /* === Typography === */
+    --serenity-font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --serenity-font-size-xs: 0.75rem;    /* 12px */
+    --serenity-font-size-sm: 0.8125rem;  /* 13px */
+    --serenity-font-size-base: 1rem;     /* 16px */
+    --serenity-font-size-md: 1.125rem;   /* 18px */
+    --serenity-font-size-lg: 1.25rem;    /* 20px */
+    --serenity-font-size-xl: 1.5rem;     /* 24px */
+    --serenity-font-size-2xl: 2rem;      /* 32px */
+    --serenity-font-size-3xl: 2.25rem;   /* 36px */
+    --serenity-font-size-4xl: 2.625rem;  /* 42px */
+    --serenity-font-size-5xl: 3.5rem;    /* 56px */
+
+    /* === Font Weights === */
+    --serenity-weight-normal: 400;
+    --serenity-weight-medium: 500;
+    --serenity-weight-semibold: 600;
+    --serenity-weight-bold: 700;
+
+    /* === Spacing (8px base grid) === */
+    --serenity-space-xs: 0.5rem;    /* 8px */
+    --serenity-space-sm: 1rem;      /* 16px */
+    --serenity-space-md: 1.5rem;    /* 24px */
+    --serenity-space-lg: 2rem;      /* 32px */
+    --serenity-space-xl: 3rem;      /* 48px */
+    --serenity-space-2xl: 4rem;     /* 64px */
+    --serenity-space-3xl: 6rem;     /* 96px */
+    --serenity-space-4xl: 8rem;     /* 128px */
+    --serenity-space-gap: 2em;      /* Column gap */
+    --serenity-space-item-gap: 1.25em; /* Item gap */
+
+    /* === Borders & Radius === */
+    --serenity-radius-sm: 4px;
+    --serenity-radius-md: 8px;
+    --serenity-radius-lg: 12px;
+    --serenity-radius-xl: 16px;
+    --serenity-radius-pill: 9999px;
+    --serenity-radius-full: 9999px;
+
+    /* === Shadows === */
+    --serenity-shadow-sm: 0 2px 8px rgba(20, 20, 20, 0.04);
+    --serenity-shadow-md: 0 4px 20px rgba(20, 20, 20, 0.08);
+    --serenity-shadow-lg: 0 8px 32px rgba(20, 20, 20, 0.12);
+
+    /* === Transitions === */
+    --serenity-transition: 0.3s ease;
+    --serenity-transition-fast: 0.15s ease;
+
+    /* === Container === */
+    --serenity-container-max: 1200px;
+    --serenity-container-padding: 2.5rem; /* 40px desktop */
+}
+
+/* ==========================================================================
+   Label / Small Uppercase Text
+   ========================================================================== */
+
+.serenity-label {
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--serenity-mid-gray);
+}
+
+/* ==========================================================================
+   Language Switcher
+   ========================================================================== */
+
+.serenity-lang-switcher {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.serenity-lang-switcher .lang-item {
+    color: var(--serenity-mid-gray);
+    text-decoration: none;
+    padding: 0.2rem 0;
+    transition: color var(--serenity-transition);
+}
+
+.serenity-lang-switcher .lang-item:hover {
+    color: var(--serenity-primary);
+}
+
+.serenity-lang-switcher .lang-active {
+    color: var(--serenity-primary);
+    font-weight: var(--serenity-weight-bold);
+}
+
+.serenity-lang-switcher .lang-sep {
+    color: var(--serenity-border);
+    font-weight: var(--serenity-weight-normal);
+}
+
+/* ==========================================================================
+   Button Base Styles
+   ========================================================================== */
+
+.serenity-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.875rem 2rem;
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    border-radius: var(--serenity-radius-pill);
+    cursor: pointer;
+    transition: all var(--serenity-transition);
+}
+
+/* Primary: Brown background, white text */
+.serenity-btn-primary {
+    background-color: var(--serenity-primary);
+    color: var(--serenity-white);
+}
+
+.serenity-btn-primary:hover {
+    background-color: var(--serenity-primary-hover);
+    color: var(--serenity-white);
+}
+
+/* Accent: Lime green background, dark text */
+.serenity-btn-accent {
+    background-color: var(--serenity-accent);
+    color: var(--serenity-charcoal);
+}
+
+.serenity-btn-accent:hover {
+    background-color: var(--serenity-accent-hover);
+    color: var(--serenity-charcoal);
+}
+
+/* Dark: Charcoal background, white text */
+.serenity-btn-dark {
+    background-color: var(--serenity-charcoal);
+    color: var(--serenity-white);
+}
+
+.serenity-btn-dark:hover {
+    background-color: var(--serenity-dark-gray);
+    color: var(--serenity-white);
+}
+
+/* Outline: Transparent with border */
+.serenity-btn-outline {
+    background-color: transparent;
+    color: var(--serenity-primary);
+    border: 1.5px solid var(--serenity-primary);
+}
+
+.serenity-btn-outline:hover {
+    background-color: var(--serenity-primary);
+    color: var(--serenity-white);
+}
+
+/* Small button variant */
+.serenity-btn-sm {
+    padding: 0.625rem 1.5rem;
+    font-size: var(--serenity-font-size-xs);
+}
+
+/* Large button variant */
+.serenity-btn-lg {
+    padding: 1rem 2.5rem;
+    font-size: var(--serenity-font-size-base);
+}
+
+/* ==========================================================================
+   Product Availability (out-of-stock message)
+   ========================================================================== */
+
+.woocommerce div.product .stock.out-of-stock {
+    color: var(--serenity-error);
+    font-weight: var(--serenity-weight-semibold);
+    font-size: 1rem;
+    padding: var(--serenity-space-xs) var(--serenity-space-sm);
+    background-color: var(--serenity-error-bg);
+    border-radius: var(--serenity-radius-sm);
+    border-left: 3px solid var(--serenity-error);
+}
+
+/* ==========================================================================
+   Quote Request Form
+   ========================================================================== */
+
+.serenity-quote-form h3 {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-lg);
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--serenity-beige);
+}
+
+.serenity-quote-form .form-row {
+    margin-bottom: var(--serenity-space-item-gap);
+}
+
+.serenity-quote-form label {
+    display: block;
+    font-weight: var(--serenity-weight-medium);
+    color: var(--serenity-charcoal);
+    margin-bottom: 0.375rem;
+    font-size: 0.9375rem;
+}
+
+.serenity-quote-form input[type="text"],
+.serenity-quote-form input[type="email"],
+.serenity-quote-form input[type="tel"],
+.serenity-quote-form select,
+.serenity-quote-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--serenity-border);
+    border-radius: var(--serenity-radius-md);
+    font-family: var(--serenity-font-primary);
+    font-size: 0.9375rem;
+    background-color: var(--serenity-white);
+    transition: border-color var(--serenity-transition-fast), box-shadow var(--serenity-transition-fast);
+}
+
+.serenity-quote-form input:focus,
+.serenity-quote-form select:focus,
+.serenity-quote-form textarea:focus {
+    outline: none;
+    border-color: var(--serenity-primary);
+    box-shadow: 0 0 0 2px rgba(77, 61, 48, 0.15);
+}
+
+.serenity-quote-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.serenity-quote-form .wpcf7-list-item {
+    display: block;
+    margin: 0.5rem 0;
+}
+
+.serenity-quote-form .wpcf7-list-item label {
+    font-weight: var(--serenity-weight-normal);
+    display: inline;
+    cursor: pointer;
+}
+
+.serenity-quote-form input[type="file"] {
+    padding: 0.75rem;
+    border: 2px dashed var(--serenity-border);
+    border-radius: var(--serenity-radius-md);
+    width: 100%;
+    background-color: var(--serenity-hover-bg);
+    cursor: pointer;
+    transition: border-color var(--serenity-transition);
+}
+
+.serenity-quote-form input[type="file"]:hover {
+    border-color: var(--serenity-primary);
+}
+
+.serenity-quote-form .form-hint {
+    font-size: var(--serenity-font-size-sm);
+    color: var(--serenity-mid-gray);
+    margin-top: 0.375rem;
+    font-style: italic;
+}
+
+.serenity-quote-form .form-submit {
+    margin-top: 2rem;
+}
+
+.serenity-quote-form input[type="submit"] {
+    background-color: var(--serenity-primary);
+    color: var(--serenity-white);
+    padding: 0.875rem 2.5rem;
+    border: none;
+    border-radius: var(--serenity-radius-pill);
+    font-family: var(--serenity-font-primary);
+    font-size: 1rem;
+    font-weight: var(--serenity-weight-semibold);
+    cursor: pointer;
+    transition: background-color var(--serenity-transition), transform var(--serenity-transition-fast);
+    width: 100%;
+}
+
+.serenity-quote-form input[type="submit"]:hover {
+    background-color: var(--serenity-primary-hover);
+}
+
+.serenity-quote-form input[type="submit"]:active {
+    transform: translateY(1px);
+}
+
+.serenity-quote-form .form-note {
+    font-size: var(--serenity-font-size-sm);
+    color: var(--serenity-mid-gray);
+    margin-top: 1rem;
+    text-align: center;
+}
+
+/* CF7 validation messages */
+.serenity-quote-form .wpcf7-not-valid-tip {
+    color: var(--serenity-error);
+    font-size: var(--serenity-font-size-sm);
+    margin-top: 0.25rem;
+}
+
+.serenity-quote-form .wpcf7-response-output {
+    padding: 1rem;
+    border-radius: var(--serenity-radius-md);
+    margin-top: 1.5rem;
+    font-size: 0.9375rem;
+}
+
+/* ==========================================================================
+   Production Timeline
+   ========================================================================== */
+
+.serenity-production-timeline {
+    margin-top: 1.5rem;
+    padding: var(--serenity-space-item-gap);
+    background-color: var(--serenity-beige);
+    border-radius: var(--serenity-radius-md);
+    border-left: 4px solid var(--serenity-primary);
+}
+
+.serenity-production-timeline h4 {
+    font-family: var(--serenity-font-primary);
+    font-size: 1rem;
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+    margin: 0 0 0.75rem 0;
+}
+
+.serenity-production-timeline ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.serenity-production-timeline li {
+    padding: 0.375rem 0;
+    font-size: 0.875rem;
+    color: var(--serenity-dark-gray);
+}
+
+.serenity-production-timeline .timeline-note {
+    color: var(--serenity-mid-gray);
+    font-size: var(--serenity-font-size-sm);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+    :root {
+        --serenity-container-padding: 1.25rem;
+    }
+}
+
+@media (max-width: 767px) {
+    :root {
+        --serenity-space-3xl: 4rem;
+        --serenity-space-4xl: 5rem;
+    }
+
+    /* Quote form mobile */
+    .serenity-quote-form h3 {
+        font-size: var(--serenity-font-size-md);
+    }
+
+    .serenity-quote-form input[type="submit"] {
+        padding: 1rem;
+        font-size: 1.0625rem;
+    }
+
+    .serenity-production-timeline {
+        margin-top: 1rem;
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    :root {
+        --serenity-container-padding: 1rem;
+    }
+}

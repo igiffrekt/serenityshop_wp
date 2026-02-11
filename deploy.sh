@@ -1,7 +1,7 @@
 #!/bin/bash
 # =============================================================================
 # Serenity Theme — Deploy Script
-# Uploads hello-child theme to mm.wedopixels.hu and flushes cache.
+# Uploads agntix-child theme to mm.wedopixels.hu and flushes cache.
 #
 # Usage:
 #   ./deploy.sh          — deploy all files
@@ -14,8 +14,8 @@ set -e
 REMOTE_USER="wedopixe1"
 REMOTE_HOST="152.53.66.114"
 REMOTE_BASE="/var/www/180b5e24-212c-47e2-b464-84cfc5107a3e/mm.wedopixels.hu"
-REMOTE_THEME="$REMOTE_BASE/wp-content/themes/hello-child"
-LOCAL_THEME="$(cd "$(dirname "$0")" && pwd)/wp-theme-build/hello-child"
+REMOTE_THEME="$REMOTE_BASE/wp-content/themes/agntix-child"
+LOCAL_THEME="$(cd "$(dirname "$0")" && pwd)/wp-theme-build/agntix-child"
 REMOTE="$REMOTE_USER@$REMOTE_HOST"
 
 DRY_RUN=false
@@ -94,18 +94,24 @@ for f in "${FILES[@]}"; do
     echo -e "  ${GREEN}✓${NC} $f"
 done
 
+# Fix directory permissions (scp from Windows creates 700 dirs, web server needs 755)
+echo ""
+echo -e "${CYAN}Fixing permissions...${NC}"
+ssh "$REMOTE" "find $REMOTE_THEME -type d -exec chmod 755 {} \; && find $REMOTE_THEME -type f -exec chmod 644 {} \;"
+echo "  Directories: 755, Files: 644"
+
 # Flush cache
 echo ""
 echo -e "${CYAN}Flushing cache...${NC}"
 ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar cache flush 2>/dev/null && echo 'Object cache flushed' || true"
-ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar litespeed-purge all 2>/dev/null && echo 'LiteSpeed cache purged' || true"
+ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar eval 'do_action(\"litespeed_purge_all\");' 2>/dev/null && echo 'LiteSpeed cache purged' || true"
 
 # Verify (unless --quick)
 if ! $QUICK; then
     echo ""
     echo -e "${CYAN}Verifying...${NC}"
     REMOTE_COUNT=$(ssh "$REMOTE" "find $REMOTE_THEME -type f | wc -l")
-    THEME_STATUS=$(ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar theme status hello-child 2>&1 | grep -E 'Status|Version'")
+    THEME_STATUS=$(ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar theme status agntix-child 2>&1 | grep -E 'Status|Version'")
     PHP_CHECK=$(ssh "$REMOTE" "cd $REMOTE_BASE && php wp-cli.phar eval 'echo \"OK\";' 2>&1")
 
     echo "  Remote files: $REMOTE_COUNT"
