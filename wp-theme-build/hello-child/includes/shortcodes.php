@@ -430,6 +430,14 @@ function serenity_newsletter_shortcode( $atts ) {
         );
     }
 
+    // Check for feedback from newsletter handler
+    $feedback = isset( $_GET['newsletter'] ) ? sanitize_text_field( $_GET['newsletter'] ) : '';
+    $feedback_messages = array(
+        'success' => serenity_pll__( 'Thank you for subscribing!' ),
+        'exists'  => serenity_pll__( 'This email is already subscribed.' ),
+        'invalid' => serenity_pll__( 'Please enter a valid email address.' ),
+    );
+
     ob_start();
     ?>
     <section class="serenity-newsletter"<?php echo $style; ?>>
@@ -441,6 +449,12 @@ function serenity_newsletter_shortcode( $atts ) {
             <?php if ( $atts['description'] ) : ?>
                 <p class="serenity-newsletter__description"><?php echo esc_html( $atts['description'] ); ?></p>
             <?php endif; ?>
+            <?php if ( $feedback && isset( $feedback_messages[ $feedback ] ) ) : ?>
+                <p class="serenity-newsletter__feedback serenity-newsletter__feedback--<?php echo esc_attr( $feedback ); ?>" role="alert">
+                    <?php echo esc_html( $feedback_messages[ $feedback ] ); ?>
+                </p>
+            <?php endif; ?>
+            <?php if ( $feedback !== 'success' ) : ?>
             <form class="serenity-newsletter__form" action="<?php echo esc_url( home_url( '/' ) ); ?>" method="post" aria-label="<?php esc_attr_e( 'Newsletter signup', 'serenity-child' ); ?>">
                 <?php wp_nonce_field( 'serenity_newsletter', 'serenity_newsletter_nonce' ); ?>
                 <label for="serenity-newsletter-email-section" class="serenity-sr-only">
@@ -459,6 +473,7 @@ function serenity_newsletter_shortcode( $atts ) {
                     <?php echo esc_html( $atts['btn_text'] ); ?>
                 </button>
             </form>
+            <?php endif; ?>
         </div>
     </section>
     <?php

@@ -537,6 +537,32 @@
     transform: scale(0.98);
 }
 
+/* Newsletter feedback messages */
+.serenity-newsletter__feedback {
+    font-size: var(--serenity-font-size-sm);
+    padding: 0.625rem 1.25rem;
+    border-radius: var(--serenity-radius-pill);
+    margin-bottom: var(--serenity-space-sm);
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.serenity-newsletter__feedback--success {
+    background-color: rgba(193, 237, 0, 0.2);
+    color: var(--serenity-accent);
+}
+
+.serenity-newsletter__feedback--exists {
+    background-color: rgba(255, 255, 255, 0.15);
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.serenity-newsletter__feedback--invalid {
+    background-color: rgba(192, 57, 43, 0.2);
+    color: #e74c3c;
+}
+
 /* Newsletter responsive */
 @media (max-width: 767px) {
     .serenity-newsletter {

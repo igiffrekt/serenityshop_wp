@@ -782,3 +782,126 @@ add_action( 'hello_elementor_content_before', 'serenity_content_anchor' );
 function serenity_content_anchor() {
     echo '<div id="content"></div>';
 }
+
+/**
+ * =========================================================================
+ * Newsletter Signup Handler
+ * =========================================================================
+ *
+ * Processes newsletter form submissions from footer and shortcode.
+ * Stores subscribers as a custom post type for admin visibility,
+ * and optionally forwards to Brevo (Sendinblue) API if configured.
+ */
+
+add_action( 'init', 'serenity_register_newsletter_cpt' );
+function serenity_register_newsletter_cpt() {
+    register_post_type( 'serenity_subscriber', array(
+        'labels' => array(
+            'name'          => __( 'Newsletter Subscribers', 'serenity-child' ),
+            'singular_name' => __( 'Subscriber', 'serenity-child' ),
+            'menu_name'     => __( 'Subscribers', 'serenity-child' ),
+        ),
+        'public'       => false,
+        'show_ui'      => true,
+        'show_in_menu' => true,
+        'menu_icon'    => 'dashicons-email-alt',
+        'supports'     => array( 'title' ),
+        'capabilities' => array(
+            'create_posts' => 'do_not_allow',
+        ),
+        'map_meta_cap' => true,
+    ) );
+}
+
+add_action( 'template_redirect', 'serenity_handle_newsletter_signup' );
+function serenity_handle_newsletter_signup() {
+    if ( ! isset( $_POST['serenity_newsletter_submit'] ) ) {
+        return;
+    }
+
+    // Verify nonce
+    if ( ! isset( $_POST['serenity_newsletter_nonce'] ) ||
+         ! wp_verify_nonce( $_POST['serenity_newsletter_nonce'], 'serenity_newsletter' ) ) {
+        return;
+    }
+
+    $email = isset( $_POST['newsletter_email'] ) ? sanitize_email( $_POST['newsletter_email'] ) : '';
+
+    if ( ! is_email( $email ) ) {
+        // Redirect back with error
+        wp_safe_redirect( add_query_arg( 'newsletter', 'invalid', wp_get_referer() ) );
+        exit;
+    }
+
+    // Check for duplicate
+    $existing = get_posts( array(
+        'post_type'  => 'serenity_subscriber',
+        'title'      => $email,
+        'post_status' => 'publish',
+        'numberposts' => 1,
+    ) );
+
+    if ( ! empty( $existing ) ) {
+        wp_safe_redirect( add_query_arg( 'newsletter', 'exists', wp_get_referer() ) );
+        exit;
+    }
+
+    // Store subscriber
+    $post_id = wp_insert_post( array(
+        'post_type'   => 'serenity_subscriber',
+        'post_title'  => $email,
+        'post_status' => 'publish',
+    ) );
+
+    if ( $post_id ) {
+        update_post_meta( $post_id, '_subscriber_lang', function_exists( 'pll_current_language' ) ? pll_current_language() : 'hu' );
+        update_post_meta( $post_id, '_subscriber_source', wp_get_referer() );
+
+        // Forward to Brevo API if key is configured
+        $brevo_key = defined( 'SERENITY_BREVO_API_KEY' ) ? SERENITY_BREVO_API_KEY : '';
+        $brevo_list = defined( 'SERENITY_BREVO_LIST_ID' ) ? SERENITY_BREVO_LIST_ID : 0;
+
+        if ( $brevo_key && $brevo_list ) {
+            wp_remote_post( 'https://api.brevo.com/v3/contacts', array(
+                'headers' => array(
+                    'api-key'      => $brevo_key,
+                    'Content-Type' => 'application/json',
+                ),
+                'body' => wp_json_encode( array(
+                    'email'            => $email,
+                    'listIds'          => array( intval( $brevo_list ) ),
+                    'updateEnabled'    => true,
+                ) ),
+                'timeout' => 10,
+            ) );
+        }
+    }
+
+    wp_safe_redirect( add_query_arg( 'newsletter', 'success', wp_get_referer() ) );
+    exit;
+}
+
+/**
+ * Register Polylang strings for component shortcodes.
+ */
+add_action( 'init', 'serenity_register_shortcode_strings' );
+function serenity_register_shortcode_strings() {
+    if ( ! function_exists( 'pll_register_string' ) ) {
+        return;
+    }
+
+    // Product grid
+    pll_register_string( 'product-sale-badge', 'Sale', 'Serenity Shortcodes' );
+    pll_register_string( 'product-singular', '%d product', 'Serenity Shortcodes' );
+    pll_register_string( 'product-plural', '%d products', 'Serenity Shortcodes' );
+
+    // Newsletter
+    pll_register_string( 'newsletter-subscribe', 'Subscribe', 'Serenity Shortcodes' );
+    pll_register_string( 'newsletter-email-label', 'Email address', 'Serenity Shortcodes' );
+    pll_register_string( 'newsletter-signup-label', 'Newsletter signup', 'Serenity Shortcodes' );
+
+    // Newsletter feedback messages
+    pll_register_string( 'newsletter-success', 'Thank you for subscribing!', 'Serenity Shortcodes' );
+    pll_register_string( 'newsletter-exists', 'This email is already subscribed.', 'Serenity Shortcodes' );
+    pll_register_string( 'newsletter-invalid', 'Please enter a valid email address.', 'Serenity Shortcodes' );
+}
