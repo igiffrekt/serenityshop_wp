@@ -9,9 +9,12 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'SERENITY_CHILD_VERSION', '1.0.0' );
+define( 'SERENITY_CHILD_VERSION', '1.1.0' );
 define( 'SERENITY_CHILD_DIR', get_stylesheet_directory() );
 define( 'SERENITY_CHILD_URI', get_stylesheet_directory_uri() );
+
+// Load component shortcodes
+require_once SERENITY_CHILD_DIR . '/includes/shortcodes.php';
 
 /**
  * Enqueue parent and child theme styles
@@ -45,6 +48,14 @@ function serenity_enqueue_styles() {
     wp_enqueue_style(
         'serenity-elementor',
         SERENITY_CHILD_URI . '/assets/css/serenity-elementor.css',
+        array( 'serenity-base' ),
+        SERENITY_CHILD_VERSION
+    );
+
+    // Component styles (hero, product cards, testimonials, etc.)
+    wp_enqueue_style(
+        'serenity-components',
+        SERENITY_CHILD_URI . '/assets/css/serenity-components.css',
         array( 'serenity-base' ),
         SERENITY_CHILD_VERSION
     );
@@ -691,55 +702,50 @@ function serenity_add_sitemap_hreflang( $url, $type, $object ) {
  * Custom Header & Footer — Override Hello Elementor
  * =========================================================================
  *
- * Hello Elementor checks for Elementor header/footer templates.
- * We hook into 'get_header' and 'get_footer' to load our custom PHP
- * templates while keeping Elementor page content intact.
- */
-
-/**
- * Override Hello Elementor header with custom PHP template.
+ * Hello Elementor renders header/footer via action hooks:
+ * - 'hello_elementor_header' for the header
+ * - 'hello_elementor_footer' for the footer
  *
- * Uses the 'get_header' action to load our template and set a global flag
- * so Hello Elementor's header.php knows we've handled it.
+ * We remove the default callbacks and attach our own templates.
+ * This avoids duplicate rendering that occurs with get_header/get_footer hooks.
  */
-add_action( 'get_header', 'serenity_override_header' );
-function serenity_override_header( $name ) {
-    $template = SERENITY_CHILD_DIR . '/templates/header.php';
-    if ( file_exists( $template ) ) {
-        require $template;
-        // Remove Hello Elementor's default header output
-        remove_all_actions( 'hfe_header' );
-        remove_all_actions( 'hello_elementor_header' );
-    }
-}
 
 /**
- * Override Hello Elementor footer with custom PHP template.
- */
-add_action( 'get_footer', 'serenity_override_footer' );
-function serenity_override_footer( $name ) {
-    $template = SERENITY_CHILD_DIR . '/templates/footer.php';
-    if ( file_exists( $template ) ) {
-        require $template;
-        // Remove Hello Elementor's default footer output
-        remove_all_actions( 'hfe_footer' );
-        remove_all_actions( 'hello_elementor_footer' );
-    }
-}
-
-/**
- * Disable Hello Elementor's built-in header/footer location support
- * so it doesn't conflict with our custom templates.
+ * Disable Hello Elementor's built-in header/footer experiment
+ * so Elementor Pro theme builder locations don't conflict.
  */
 add_filter( 'hello_elementor_header_footer_experiment', '__return_false' );
 
 /**
- * Add skip-to-content target ID to the main content area.
- * Hello Elementor wraps content in .site-main; we ensure it has an ID.
+ * Replace Hello Elementor's header/footer output with custom templates.
+ *
+ * Hello Elementor hooks its default header at 'hello_elementor_header' priority 30
+ * and footer at 'hello_elementor_footer' priority 30. We remove those and add ours.
  */
-add_filter( 'hello_elementor_content_width', function ( $width ) {
-    return $width; // Keep default width, just ensure filter exists
-} );
+add_action( 'after_setup_theme', 'serenity_override_header_footer', 20 );
+function serenity_override_header_footer() {
+    // Remove Hello Elementor defaults (hooked at priority 30)
+    remove_action( 'hello_elementor_header', 'hello_elementor_header_markup' );
+    remove_action( 'hello_elementor_footer', 'hello_elementor_footer_markup' );
+
+    // Add our custom templates
+    add_action( 'hello_elementor_header', 'serenity_custom_header_markup' );
+    add_action( 'hello_elementor_footer', 'serenity_custom_footer_markup' );
+}
+
+function serenity_custom_header_markup() {
+    $template = SERENITY_CHILD_DIR . '/templates/header.php';
+    if ( file_exists( $template ) ) {
+        require $template;
+    }
+}
+
+function serenity_custom_footer_markup() {
+    $template = SERENITY_CHILD_DIR . '/templates/footer.php';
+    if ( file_exists( $template ) ) {
+        require $template;
+    }
+}
 
 /**
  * Register footer Polylang strings for bilingual support.
