@@ -702,50 +702,14 @@ function serenity_add_sitemap_hreflang( $url, $type, $object ) {
  * Custom Header & Footer — Override Hello Elementor
  * =========================================================================
  *
- * Hello Elementor renders header/footer via action hooks:
- * - 'hello_elementor_header' for the header
- * - 'hello_elementor_footer' for the footer
- *
- * We remove the default callbacks and attach our own templates.
- * This avoids duplicate rendering that occurs with get_header/get_footer hooks.
+ * Hello Elementor uses get_template_part('template-parts/dynamic-header')
+ * and get_template_part('template-parts/dynamic-footer') when the header/footer
+ * experiment is active. WordPress's template hierarchy checks the child theme
+ * first, so placing our custom templates at:
+ *   template-parts/dynamic-header.php
+ *   template-parts/dynamic-footer.php
+ * automatically overrides the parent theme — no hooks needed.
  */
-
-/**
- * Disable Hello Elementor's built-in header/footer experiment
- * so Elementor Pro theme builder locations don't conflict.
- */
-add_filter( 'hello_elementor_header_footer_experiment', '__return_false' );
-
-/**
- * Replace Hello Elementor's header/footer output with custom templates.
- *
- * Hello Elementor hooks its default header at 'hello_elementor_header' priority 30
- * and footer at 'hello_elementor_footer' priority 30. We remove those and add ours.
- */
-add_action( 'after_setup_theme', 'serenity_override_header_footer', 20 );
-function serenity_override_header_footer() {
-    // Remove Hello Elementor defaults (hooked at priority 30)
-    remove_action( 'hello_elementor_header', 'hello_elementor_header_markup' );
-    remove_action( 'hello_elementor_footer', 'hello_elementor_footer_markup' );
-
-    // Add our custom templates
-    add_action( 'hello_elementor_header', 'serenity_custom_header_markup' );
-    add_action( 'hello_elementor_footer', 'serenity_custom_footer_markup' );
-}
-
-function serenity_custom_header_markup() {
-    $template = SERENITY_CHILD_DIR . '/templates/header.php';
-    if ( file_exists( $template ) ) {
-        require $template;
-    }
-}
-
-function serenity_custom_footer_markup() {
-    $template = SERENITY_CHILD_DIR . '/templates/footer.php';
-    if ( file_exists( $template ) ) {
-        require $template;
-    }
-}
 
 /**
  * Register footer Polylang strings for bilingual support.
