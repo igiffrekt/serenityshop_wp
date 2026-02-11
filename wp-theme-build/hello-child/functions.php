@@ -892,6 +892,7 @@ function serenity_register_shortcode_strings() {
 
     // Product grid
     pll_register_string( 'product-sale-badge', 'Sale', 'Serenity Shortcodes' );
+    pll_register_string( 'product-sold-out', 'Sold out', 'Serenity Shortcodes' );
     pll_register_string( 'product-singular', '%d product', 'Serenity Shortcodes' );
     pll_register_string( 'product-plural', '%d products', 'Serenity Shortcodes' );
 

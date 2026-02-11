@@ -800,6 +800,200 @@
     border: 0;
 }
 
+/* ==========================================================================
+   10. WooCommerce Archive Grid Override
+   Apply serenity-product-card styling to the shop/archive loop.
+   ========================================================================== */
+
+.woocommerce ul.products {
+    display: grid !important;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--serenity-space-item-gap);
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.woocommerce ul.products li.product {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    float: none !important;
+}
+
+@media (max-width: 1024px) {
+    .woocommerce ul.products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .woocommerce ul.products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--serenity-space-sm);
+    }
+}
+
+@media (max-width: 480px) {
+    .woocommerce ul.products {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ==========================================================================
+   11. Single Product Layout
+   Two-column layout: gallery left, summary right.
+   ========================================================================== */
+
+.serenity-single-product {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--serenity-space-xl);
+    max-width: var(--serenity-container-max);
+    margin: 0 auto;
+    padding: var(--serenity-space-xl) var(--serenity-container-padding);
+}
+
+.serenity-single-product__gallery {
+    position: relative;
+}
+
+.serenity-single-product__gallery .woocommerce-product-gallery {
+    width: 100% !important;
+    float: none !important;
+}
+
+.serenity-single-product__summary {
+    width: 100% !important;
+    float: none !important;
+}
+
+.serenity-single-product__summary .product_title {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-3xl);
+    font-weight: var(--serenity-weight-semibold);
+    color: var(--serenity-charcoal);
+    margin-bottom: var(--serenity-space-sm);
+}
+
+.serenity-single-product__summary .price {
+    font-size: var(--serenity-font-size-xl);
+    color: var(--serenity-charcoal);
+    font-weight: var(--serenity-weight-semibold);
+    margin-bottom: var(--serenity-space-sm);
+}
+
+.serenity-single-product__summary .woocommerce-product-details__short-description {
+    font-size: var(--serenity-font-size-base);
+    color: var(--serenity-dark-gray);
+    line-height: 1.7;
+    margin-bottom: var(--serenity-space-md);
+}
+
+/* Quote CTA button */
+.serenity-single-product__cta {
+    margin-top: var(--serenity-space-md);
+    margin-bottom: var(--serenity-space-md);
+}
+
+.serenity-single-product__cta .serenity-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 52px;
+    font-size: var(--serenity-font-size-base);
+}
+
+/* Details section (tabs, related products) spans full width */
+.serenity-single-product__details {
+    grid-column: 1 / -1;
+}
+
+/* Product tabs */
+.serenity-single-product__details .woocommerce-tabs {
+    margin-bottom: var(--serenity-space-xl);
+}
+
+.serenity-single-product__details .woocommerce-tabs ul.tabs {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    padding: 0;
+    margin: 0 0 var(--serenity-space-md) 0;
+    border-bottom: 2px solid var(--serenity-light-gray);
+}
+
+.serenity-single-product__details .woocommerce-tabs ul.tabs li {
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+.serenity-single-product__details .woocommerce-tabs ul.tabs li a {
+    display: block;
+    padding: var(--serenity-space-xs) var(--serenity-space-md);
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-sm);
+    font-weight: var(--serenity-weight-semibold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--serenity-mid-gray);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -2px;
+    transition: color var(--serenity-transition), border-color var(--serenity-transition);
+}
+
+.serenity-single-product__details .woocommerce-tabs ul.tabs li.active a {
+    color: var(--serenity-charcoal);
+    border-bottom-color: var(--serenity-charcoal);
+}
+
+.serenity-single-product__details .woocommerce-tabs ul.tabs li a:hover {
+    color: var(--serenity-charcoal);
+}
+
+/* Related products grid */
+.serenity-single-product__details .related.products > h2,
+.serenity-single-product__details .upsells.products > h2 {
+    font-family: var(--serenity-font-primary);
+    font-size: var(--serenity-font-size-xl);
+    font-weight: var(--serenity-weight-semibold);
+    margin-bottom: var(--serenity-space-md);
+}
+
+/* Single product responsive */
+@media (max-width: 767px) {
+    .serenity-single-product {
+        grid-template-columns: 1fr;
+        gap: var(--serenity-space-md);
+        padding: var(--serenity-space-md) var(--serenity-container-padding);
+    }
+
+    .serenity-single-product__summary .product_title {
+        font-size: var(--serenity-font-size-xl);
+    }
+
+    .serenity-single-product__summary .price {
+        font-size: var(--serenity-font-size-lg);
+    }
+
+    .serenity-single-product__details .woocommerce-tabs ul.tabs {
+        flex-wrap: wrap;
+    }
+
+    .serenity-single-product__details .woocommerce-tabs ul.tabs li a {
+        padding: var(--serenity-space-xs) var(--serenity-space-sm);
+        font-size: var(--serenity-font-size-xs);
+    }
+}
+
+
+/* ==========================================================================
+   12. Utility Classes
+   ========================================================================== */
+
 /* Reduce motion preference */
 @media (prefers-reduced-motion: reduce) {
     *,
